@@ -292,6 +292,10 @@
     {
       name: 'Moldable',
       description: "Moldable is a way to preserve grandma's recipe and adapt it abroad.",
+      links: [
+        { label: 'moldable.kitchen', href: 'https://moldable.kitchen/' },
+        { label: 'build vlog', href: 'https://youtu.be/CLfPRAAfsF8?si=2mQRQebrZyWqBuQX' }
+      ],
       media: 'assets/projects/moldable.mp4',
       poster: 'assets/projects/moldable-poster.jpg',
       scope: ['MY GRANDMA']
@@ -347,11 +351,17 @@
       ? '<video autoplay loop muted playsinline preload="metadata" poster="' + project.poster + '" aria-label="' + project.name + ' project demo"><source src="' + project.media + '" type="video/mp4"></video>'
       : '<img src="' + project.image + '" loading="lazy" alt="' + project.name + ' project preview">';
 
+    var projectLinks = project.links
+      ? ' <span class="project-description-links">' + project.links.map(function (link) {
+          return '<a class="project-description-link" href="' + link.href + '">' + link.label + '</a>';
+        }).join(' ') + '</span>'
+      : '';
+
     card.innerHTML = [
       '<div class="home-index-media image-square"><div class="work-video is-square">', media, '</div></div>',
       '<div class="spacer-xsmall"></div>',
       '<div class="work-index-caption">',
-        '<div class="heading-style-h7">', project.description, '</div>',
+        '<div class="heading-style-h7">', project.description, projectLinks, '</div>',
         '<div class="spacer-xxsmall"></div>',
         '<div class="index-caption-scope">',
           project.scope.map(function (label) { return '<div class="text-link text-subline text-color-alternate index-caption-scope">' + label + '</div>'; }).join(''),

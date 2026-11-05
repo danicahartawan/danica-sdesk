@@ -42,7 +42,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 ## Important files
 
 - `css/project-rail.css` — portfolio-specific layout, typography, desk-object placement, card captions, and responsive behavior.
-- `js/project-rail.js` — navigation customization, Berkeley clock, filters, and horizontal scrolling.
+- `js/project-rail.js` — navigation customization, Berkeley clock, project and experiment card data (including optional inline project links), filters, and horizontal scrolling.
 - `js/desk-decor.js` — desk-object markup and reveal behavior.
 - `js/scheduler-widget.js` — expandable meeting widget and the three calendar-derived suggestion slots.
 - `assets/desk/` — desk-object images.
@@ -56,6 +56,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Keep the center of the intro clear of decorative objects.
 - Do not enlarge project cards unless Danica explicitly requests it.
 - When changing a project, update its image, headline, link, and metadata together.
+- Keep Moldable's underlined `moldable.kitchen` and `build vlog` links beside its description.
 - Keep the homepage project order: Cady, Moldable, Lucid, Luxo, Toko, Yarn, NVIDIA.
 - Keep the canonical URL and Open Graph/Twitter metadata pointed at `danicahartawan.work`; never reuse cloned-site titles, descriptions, icons, or preview images.
 - Keep the document, Open Graph, and Twitter title exactly `Danica's desk`.
