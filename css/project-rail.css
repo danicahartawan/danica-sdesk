@@ -840,7 +840,11 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   }
 
   .portfolio-grid-column {
-    gap: 1.6rem;
+    display: contents;
+  }
+
+  .currently-list .home-index-item[data-category] {
+    order: var(--card-order);
   }
 
   .currently-list .project-card-title {

@@ -364,6 +364,7 @@
     card.className = 'home-index-item portfolio-project project-layout-' + project.layout + (project.className ? ' ' + project.className : '');
     card.setAttribute('data-category', 'work');
     card.setAttribute('aria-label', project.name + ': ' + project.description.replace(/&rsquo;/g, '’'));
+    card.style.setProperty('--card-order', projectIndex);
 
     var media = project.media
       ? '<video autoplay loop muted playsinline preload="metadata" poster="' + project.poster + '" aria-label="' + project.name + ' project demo"><source src="' + project.media + '" type="video/mp4"></video>'
@@ -414,6 +415,7 @@
     card.className = 'home-index-item portfolio-experiment project-layout-square is-hidden';
     card.setAttribute('data-category', 'play');
     card.setAttribute('aria-label', experiment.caption);
+    card.style.setProperty('--card-order', projects.length + experimentIndex);
 
     var media = experiment.media
       ? '<video autoplay loop muted playsinline preload="metadata" poster="' + experiment.poster + '" aria-label="' + experiment.caption + '"><source src="' + experiment.media + '" type="video/mp4"></video>'
