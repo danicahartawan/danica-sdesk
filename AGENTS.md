@@ -14,7 +14,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 
 ## Current pages and navigation
 
-- `index.html` — homepage with intro, desk objects, project and experiment filters, a scroll-driven horizontal project rail, and the in-page About section.
+- `index.html` — homepage with intro, desk objects, project and experiment filters, a responsive two-column selected-work grid, and the in-page About section.
 - `info.html` — legacy standalone copy of Danica's About content; primary navigation now jumps to `index.html#about`.
 - `AGENTS.md` — the internal project-maintenance guide.
 - `AGENTS.txt` — the public, plain-text, agent-readable version of Danica's portfolio.
@@ -31,23 +31,22 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Keep desk objects grouped along the outer edges so the intro remains readable.
 - Keep the pen in the lower-left desk cluster and the watch in the upper-left cluster, outside the intro copy.
 - Keep Nudge and the watch together in the upper-left desk cluster, and keep the folder toward the right edge without overlapping AirDrop.
-- Keep inactive project/experiment cards out of the horizontal scroll range.
+- Keep inactive project/experiment cards out of the grid flow and interaction order.
 - When switching PROJECTS and EXPERIMENTS, fade and drift the outgoing cards away before revealing the incoming cards with a gentle stagger. Preserve the reduced-motion fallback.
 - Preserve the small blue indicator beneath PROJECTS/EXPERIMENTS; it slides to the active tab and bounces once, with a reduced-motion fallback.
-- Project cards retain their original image dimensions and use Albert Sans for captions.
-- Project headlines span the full card width; category metadata sits underneath.
-- Vertical page scrolling drives the desktop horizontal project rail.
-- Desktop project scrolling is accelerated so the in-page About section arrives without an excessively long vertical scroll.
+- Project cards use their source media aspect ratios and compact reference-style captions: project name on the left, category metadata on the right, and the short description below.
+- Desktop and tablet layouts use two independent project columns; narrow screens flatten those columns into one source-ordered list.
+- The project section follows normal vertical page flow so the in-page About section arrives immediately after the selected work.
 
 ## Important files
 
-- `css/project-rail.css` — portfolio-specific layout, typography, desk-object placement, card captions, and responsive behavior.
-- `js/project-rail.js` — navigation customization, Berkeley clock, project and experiment card data (including optional inline project links), filters, and horizontal scrolling.
+- `css/project-rail.css` — portfolio-specific layout, typography, desk-object placement, two-column card grid, captions, switching motion, and responsive behavior.
+- `js/project-rail.js` — navigation customization, Berkeley clock, project and experiment card data (including optional inline project links and layout hooks), filters, and column rendering.
 - `js/desk-decor.js` — desk-object markup and reveal behavior.
 - `js/scheduler-widget.js` — expandable meeting widget and the three calendar-derived suggestion slots.
 - `assets/desk/` — desk-object images.
 - `assets/danica-about-photo.png` — portrait used in the homepage About section and legacy About page.
-- `assets/projects/` — optimized project demos and poster frames for Cady, Lucid, Luxo, Toko, Moldable, Yarn, and NVIDIA.
+- `assets/projects/` — optimized project demos and poster frames for Cady, Bean, Lucid, Luxo, Toko, Moldable, Yarn, and NVIDIA. Bean uses the Blueberry CAD demo; Moldable, Lucid, Yarn, and NVIDIA use the newer Drive-supplied landscape demos.
 - `assets/experiments/` — optimized personal experiment imagery plus the YouTube demo and poster.
 
 ## Editing guidelines
@@ -57,7 +56,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Do not enlarge project cards unless Danica explicitly requests it.
 - When changing a project, update its image, headline, link, and metadata together.
 - Keep Moldable's underlined `moldable.kitchen` and `build vlog` links beside its description.
-- Keep the homepage project order: Cady, Moldable, Lucid, Luxo, Toko, Yarn, NVIDIA.
+- Keep the homepage project order: Cady, Bean, Moldable, Lucid, Luxo, Toko, Yarn, NVIDIA.
 - Keep the canonical URL and Open Graph/Twitter metadata pointed at `danicahartawan.work`; never reuse cloned-site titles, descriptions, icons, or preview images.
 - Keep the document, Open Graph, and Twitter title exactly `Danica's desk`.
 - Keep API secrets out of client-side code. The scheduling widget uses fixed calendar-derived slots and a mailto handoff; update its slot data when Danica provides a newer calendar.
