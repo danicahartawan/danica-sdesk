@@ -608,23 +608,29 @@ html {
   }
 }
 
-/* Project rail: Edna Ho-inspired motion with horizontal scroll cards. */
+/* Reference-matched selected-work grid with Danica's category-switch motion. */
 .currently-list-wrapper {
-  --project-rail-distance: 0px;
-  --project-rail-height: min(100vh, 36rem);
   position: relative;
-  height: calc(var(--project-rail-height) + var(--project-rail-distance));
+  height: auto;
 }
 
 .currently-list {
-  position: sticky;
-  top: 0;
-  height: var(--project-rail-height);
-  box-sizing: border-box;
-  align-items: flex-start;
-  padding-top: clamp(1.5rem, 4vh, 2.5rem);
-  overflow: hidden;
-  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(0.75rem, 1.25vw, 1rem);
+  width: min(100%, 86.75rem);
+  height: auto;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vh, 2.5rem) var(--_layout---spacing--global-padding, 2.5rem) 0;
+  overflow: visible;
+}
+
+.portfolio-grid-column {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.6rem, 3vw, 2.6rem);
+  min-width: 0;
 }
 
 .currently-list .home-index-item[data-category] {
@@ -641,12 +647,14 @@ html {
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .currently-list .home-index-item[data-category] { transition: none; }
+.currently-list .home-index-item[data-category].is-hidden {
+  display: none;
+  pointer-events: none;
+  visibility: hidden;
 }
 
-.currently-list::-webkit-scrollbar {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  .currently-list .home-index-item[data-category] { transition: none; }
 }
 
 /* Keep the footer close to the final project row. */
@@ -664,56 +672,31 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   display: none;
 }
 
-.project-rail-intro {
-  flex: 0 0 clamp(12rem, 22vw, 18rem);
-  align-self: center;
-  margin-left: calc(var(--_layout---spacing--global-padding, 2.5rem) - 1rem);
-  font-family: "Albert Sans", Arial, sans-serif;
-  font-size: clamp(1rem, 2vw, 1.5rem);
-  font-weight: 300;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  color: #929292;
-  white-space: nowrap;
-}
-
-.project-rail-intro strong {
-  color: var(--_theme---text--primary, #111);
-  font-family: var(--font-family--logo, "new-kansas-extra-swash", sans-serif);
-  font-weight: 400;
-}
-
-.currently-list .home-index-item[data-category="work"] {
-  flex: 0 0 27.875rem;
-  width: 27.875rem;
+.currently-list .home-index-item[data-category] {
+  display: block;
+  width: 100%;
   margin-bottom: 0;
   font-family: "Albert Sans", Arial, sans-serif;
+  color: inherit;
+  text-decoration: none;
 }
 
 .currently-list .home-index-item[data-category="work"] .home-index-media {
   width: 100%;
   height: auto;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 0;
+  background: #f2f0eb;
 }
 
-@media (max-width: 991px) {
-  .currently-list .home-index-item[data-category="work"] {
-    flex-basis: 40vw;
-    width: 40vw;
-  }
+.currently-list .project-layout-square .home-index-media,
+.currently-list .project-layout-square .currently-item-media {
+  aspect-ratio: 1;
 }
 
-@media (max-width: 767px) {
-  .currently-list .home-index-item[data-category="work"] {
-    flex-basis: 55vw;
-    width: 55vw;
-  }
-}
-
-.currently-list .home-index-item[data-category="work"] .work-video,
-.currently-list .home-index-item[data-category="work"] video {
-  border-radius: inherit;
+.currently-list .project-layout-landscape .home-index-media,
+.currently-list .project-layout-landscape .currently-item-media {
+  aspect-ratio: 16 / 9;
 }
 
 .currently-list .home-index-item[data-category="work"] .work-video,
@@ -750,20 +733,12 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   transform: scale(1.045);
 }
 
-.currently-list .portfolio-experiment {
-  flex: 0 0 27.875rem;
-  align-items: flex-start;
-  width: 27.875rem;
-  margin-bottom: 0;
-  font-family: "Albert Sans", Arial, sans-serif;
-}
-
 .currently-list .portfolio-experiment .currently-item-media {
   aspect-ratio: 1;
   width: 100%;
   height: auto;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 .currently-list .portfolio-experiment img,
@@ -775,22 +750,13 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 }
 
 .currently-list .portfolio-experiment .currently-item-caption {
-  justify-content: flex-start;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.65rem;
+  padding-inline: 0.15rem;
   text-align: left;
-}
-
-@media (max-width: 991px) {
-  .currently-list .portfolio-experiment {
-    flex-basis: 40vw;
-    width: 40vw;
-  }
-}
-
-@media (max-width: 767px) {
-  .currently-list .portfolio-experiment {
-    flex-basis: 55vw;
-    width: 55vw;
-  }
 }
 
 .currently-list .home-index-item[data-category="work"] .work-index-caption,
@@ -799,13 +765,6 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 .currently-list .home-index-item[data-category="work"] .index-caption-scope,
 .currently-list .home-index-item[data-category="work"] .text-subline {
   font-family: "Albert Sans", Arial, sans-serif;
-}
-
-.currently-list .home-index-item[data-category="work"] .heading-style-h7 {
-  font-size: 0.875rem;
-  line-height: 1.35;
-  font-weight: 400;
-  letter-spacing: -0.01em;
 }
 
 .currently-list .project-description-link {
@@ -826,84 +785,70 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   outline-offset: 2px;
 }
 
-.currently-list .home-index-item[data-category="work"] .heading-style-logo {
-  font-size: inherit;
-  font-weight: 500;
-}
-
-.currently-list .home-index-item[data-category="work"] .index-caption-scope {
-  font-size: 0.75rem;
-  line-height: 1.35;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  text-transform: none;
-}
-
 .currently-list .home-index-item[data-category="work"] .work-index-caption {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 0.5rem;
-  align-items: start;
   width: 100%;
+  margin-top: 0.65rem;
+  padding-inline: 0.15rem;
 }
 
-.currently-list .home-index-item[data-category="work"] .work-index-caption > .spacer-xxsmall {
-  display: none;
+.currently-list .project-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.currently-list .home-index-item[data-category="work"] .work-index-caption > .index-caption-scope {
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: flex-start;
-  column-gap: 1rem;
-  width: 100%;
-  white-space: nowrap;
-  text-align: left;
+.currently-list .project-card-title {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-family--logo, "new-kansas-extra-swash", Georgia, serif);
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: color-mix(in srgb, var(--_theme---text--primary, #111) 76%, transparent);
+  text-wrap: pretty;
 }
 
-.currently-list .home-index-item[data-category="work"] .work-index-caption > .index-caption-scope > .index-caption-scope {
-  width: auto;
+.currently-list .project-card-category {
   flex: 0 0 auto;
+  font-family: "Arial Narrow", "Albert Sans", Arial, sans-serif;
+  font-size: clamp(0.68rem, 1vw, 0.86rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--_theme---text--primary, #111) 43%, transparent);
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.currently-list .project-card-description {
+  max-width: 40rem;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--_theme---text--primary, #111) 58%, transparent);
+  text-wrap: pretty;
 }
 
 @media (max-width: 560px) {
-  .currently-list-wrapper {
-    height: auto;
-  }
-
   .currently-list {
-    position: relative;
-    height: auto;
-    align-items: flex-start;
-    padding-top: 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.6rem;
+    padding: 1.5rem 1rem 0;
   }
 
-  .currently-list .home-index-item[data-category="work"] {
-    scroll-snap-align: center;
+  .portfolio-grid-column {
+    gap: 1.6rem;
   }
 
-  .currently-list .home-index-item[data-category="work"] .work-index-caption {
-    grid-template-columns: 1fr;
-    row-gap: 0.5rem;
+  .currently-list .project-card-title {
+    font-size: 1rem;
   }
 
-  .currently-list .home-index-item[data-category="work"] .index-caption-scope {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .project-rail-intro {
-    flex-basis: 60vw;
-    margin-left: 0;
-  }
-}
-
-@media (max-width: 479px) {
-  .currently-list .home-index-item[data-category="work"] {
-    flex-basis: 75vw;
-    width: 75vw;
+  .currently-list .project-card-description {
+    font-size: 0.75rem;
   }
 }
 
