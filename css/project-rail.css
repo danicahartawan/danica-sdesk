@@ -801,7 +801,7 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 .currently-list .project-card-title {
   min-width: 0;
   margin: 0;
-  font-family: var(--font-family--logo, "new-kansas-extra-swash", Georgia, serif);
+  font-family: var(--font-family--heading, "new-kansas", Georgia, serif);
   font-size: clamp(1rem, 1.35vw, 1.22rem);
   line-height: 1.12;
   font-weight: 400;

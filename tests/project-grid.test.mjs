@@ -15,6 +15,7 @@ assert.match(css, /grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/, 
 assert.match(css, /@media \(max-width:\s*560px\)[\s\S]*grid-template-columns:\s*minmax\(0,\s*1fr\)/, 'mobile project layout uses one column');
 assert.match(css, /@media \(max-width:\s*560px\)[\s\S]*\.portfolio-grid-column\s*\{[\s\S]*display:\s*contents/, 'mobile flattens desktop columns to restore source order');
 assert.match(css, /order:\s*var\(--card-order\)/, 'mobile cards use their source order');
+assert.match(css, /\.project-card-title\s*\{[\s\S]*font-family:\s*var\(--font-family--heading/, 'card titles use the restrained heading face');
 assert.match(css, /\.is-hidden\s*\{[\s\S]*display:\s*none/, 'hidden category cards leave grid flow');
 
 assert.ok(fs.existsSync(new URL('../assets/projects/bean.mp4', import.meta.url)), 'Bean video exists');
