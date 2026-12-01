@@ -541,7 +541,7 @@
 
     card.innerHTML = [
       '<div class="currently-item-media">', media, '</div>',
-      '<div class="currently-item-caption"><h2 class="experiment-card-title">', experiment.caption, '</h2><div class="experiment-card-category">EXPERIMENT</div></div>'
+      '<div class="currently-item-caption"><h2 class="experiment-card-title">', experiment.caption, '</h2></div>'
     ].join('');
     experimentCards.push(card);
   });

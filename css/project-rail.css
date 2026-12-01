@@ -795,8 +795,7 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   text-align: left;
 }
 
-.currently-list .experiment-card-title,
-.currently-list .experiment-card-category {
+.currently-list .experiment-card-title {
   margin: 0;
   font-family: "Albert Sans", Arial, sans-serif;
   font-weight: 400;
@@ -808,14 +807,6 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   line-height: 1.25;
   letter-spacing: -0.012em;
   color: color-mix(in srgb, var(--_theme---text--primary, #111) 76%, transparent);
-}
-
-.currently-list .experiment-card-category {
-  font-size: clamp(0.66rem, 0.8vw, 0.75rem);
-  line-height: 1.3;
-  letter-spacing: 0.045em;
-  color: color-mix(in srgb, var(--_theme---text--primary, #111) 43%, transparent);
-  text-transform: uppercase;
 }
 
 .currently-list .home-index-item[data-category="work"] .work-index-caption,

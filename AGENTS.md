@@ -38,7 +38,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Keep PROJECTS/EXPERIMENTS exposed as an accessible tablist with arrow-key navigation and only the active panel available to assistive technology. The experiment masonry keeps a visually hidden source-ordered list so its chronology is not scrambled by the visual columns.
 - Project cards use their source media aspect ratios and compact reference-style captions: project name on the left, category metadata on the right, and the short description below.
 - Desktop and tablet layouts use two independent project columns; narrow screens flatten those columns into one source-ordered list.
-- Experiments use a full-width, source-ratio masonry layout: four independent columns on desktop, two on tablet, and one source-ordered column on mobile. Keep the compact stacked captions beneath each image or video.
+- Experiments use a full-width, source-ratio masonry layout: four independent columns on desktop, two on tablet, and one source-ordered column on mobile. Keep one compact descriptive caption beneath each image or video without repeating an “EXPERIMENT” label.
 - The project section follows normal vertical page flow so the in-page About section arrives immediately after the selected work.
 
 ## Important files

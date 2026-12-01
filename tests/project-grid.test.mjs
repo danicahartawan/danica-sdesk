@@ -81,6 +81,8 @@ assert.doesNotMatch(js, /rail\.scrollLeft|project-rail-distance/, 'horizontal sc
 assert.match(js, /hero-typewriter-accessible/, 'typewriter keeps a dedicated accessible copy');
 assert.doesNotMatch(js, /typewriter\.setAttribute\('aria-label'/, 'generic typewriter span does not rely on aria-label for its accessible name');
 assert.match(js, /portfolio-experiment-accessible-list/, 'experiment chronology has a source-ordered accessible list');
+assert.doesNotMatch(js, /experiment-card-category|>EXPERIMENT</, 'experiment cards omit the repeated experiment label');
+assert.doesNotMatch(css, /\.experiment-card-category/, 'removed experiment labels leave no dead styling');
 assert.match(js, /aria-selected/, 'category tabs expose their selected state');
 assert.ok(
   html.indexOf('js/portfolio-layout.js') < html.indexOf('js/project-rail.js'),
