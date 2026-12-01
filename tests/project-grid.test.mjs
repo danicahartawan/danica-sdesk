@@ -51,7 +51,12 @@ assert.match(js, /assets\/projects\/cady-blueberry\.mp4/, 'Cady uses a cache-saf
 assert.match(js, /assets\/projects\/bean-research-launcher\.mp4/, 'Bean uses a cache-safe research launcher URL');
 assert.match(js, /assets\/projects\/nvidia-dgx-jupyter-window\.mp4/, 'NVIDIA uses a cache-safe Jupyter demo URL');
 assert.match(js, /Bean turns a notes app for laundries into artifacts\./, 'Bean explains the laundry notes-to-artifacts workflow');
-assert.match(html, /Building with intention and empathy\./, 'the intro restores the intention and empathy line');
+assert.match(
+  html,
+  /I&rsquo;ve built tools with journalists, designers, and engineers by sitting down with them and seeing how they work\. Always prioritizing building with intention and empathy, and oh, I love vlogging it!/,
+  'the intro uses the final intention-and-empathy copy'
+);
+assert.doesNotMatch(html, /<br><br>Building with intention and empathy\./, 'the previous standalone closing line is removed');
 assert.ok(
   js.indexOf("name: 'Cady'") < js.indexOf("name: 'Moldable'") &&
   js.indexOf("name: 'Moldable'") < js.indexOf("name: 'Lucid'") &&

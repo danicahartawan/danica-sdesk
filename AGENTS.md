@@ -28,7 +28,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Keep the intro typography at its current scale; avoid oversized text and excessive whitespace.
 - Use Newsreader for the complete homepage intro, including Danica's name and the medium-weight emphasized sentence. Keep “Danica Hartawan” in the About paragraph in the same font as the surrounding body copy.
 - Preserve the short typewriter introduction on the first hero line, including its Newsreader styling and reduced-motion fallback.
-- Preserve the closing hero line “Building with intention and empathy.”
+- Preserve the closing hero paragraph about observing how people work, building with intention and empathy, and vlogging the process.
 - Keep desk objects grouped along the outer edges so the intro remains readable.
 - Keep the pen in the lower-left desk cluster and the watch in the upper-left cluster, outside the intro copy.
 - Keep Nudge and the watch together in the upper-left desk cluster, and keep the folder toward the right edge without overlapping AirDrop.
