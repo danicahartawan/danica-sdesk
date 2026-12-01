@@ -504,6 +504,24 @@
 
   var experiments = [
     {
+      caption: 'Architecture class project redesigning the Ferry Building as a continuation of Market Street.',
+      image: 'assets/experiments/ferry-building-collage.jpg',
+      width: 1536,
+      height: 1024
+    },
+    {
+      caption: 'A Parkinson’s phone case for my grandpa.',
+      image: 'assets/experiments/parkinsons-phone-case.jpg',
+      width: 1206,
+      height: 1583
+    },
+    {
+      caption: 'Rebuilding a 3D printer to learn how it works.',
+      image: 'assets/experiments/rebuilt-3d-printer.jpg',
+      width: 1206,
+      height: 1543
+    },
+    {
       caption: 'Recently got into making my own journals',
       image: 'assets/experiments/journals.jpg',
       width: 1206,

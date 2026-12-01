@@ -69,6 +69,8 @@ assert.ok(
   js.indexOf("name: 'Lucid'") < js.indexOf("name: 'Bean'"),
   'featured projects begin Cady, Moldable, Lucid, then Bean'
 );
+assert.match(js, /caption: 'A Parkinson’s phone case for my grandpa\.'/u, 'experiment data stores the readable curly apostrophe');
+assert.doesNotMatch(js, /Parkinson&rsquo;s/, 'experiment data does not leak an HTML entity into the accessible chronology');
 assert.match(js, /width:\s*1920,\s*height:\s*1080/, 'landscape projects declare their source dimensions');
 assert.match(js, /width:\s*800,\s*height:\s*800/, 'square projects declare their source dimensions');
 assert.match(js, /--media-aspect:\s*'\s*\+\s*project\.width\s*\+\s*'\s*\/\s*'\s*\+\s*project\.height/, 'project cards pass their source aspect ratio to CSS');
@@ -83,6 +85,13 @@ assert.doesNotMatch(js, /typewriter\.setAttribute\('aria-label'/, 'generic typew
 assert.match(js, /portfolio-experiment-accessible-list/, 'experiment chronology has a source-ordered accessible list');
 assert.doesNotMatch(js, /experiment-card-category|>EXPERIMENT</, 'experiment cards omit the repeated experiment label');
 assert.doesNotMatch(css, /\.experiment-card-category/, 'removed experiment labels leave no dead styling');
+assert.ok(
+  js.indexOf("caption: 'Architecture class project redesigning the Ferry Building as a continuation of Market Street.'") <
+  js.indexOf("caption: 'A Parkinson’s phone case for my grandpa.'") &&
+  js.indexOf("caption: 'A Parkinson’s phone case for my grandpa.'") <
+  js.indexOf("caption: 'Rebuilding a 3D printer to learn how it works.'"),
+  'the three new experiments lead the source chronology in the requested order'
+);
 assert.match(js, /aria-selected/, 'category tabs expose their selected state');
 assert.ok(
   html.indexOf('js/portfolio-layout.js') < html.indexOf('js/project-rail.js'),
@@ -109,5 +118,8 @@ assert.equal(fs.statSync(new URL('../assets/projects/bean-research-launcher.mp4'
 assert.equal(fs.statSync(new URL('../assets/projects/nvidia.mp4', import.meta.url)).size, 2397885, 'NVIDIA uses the Jupyter window demo');
 assert.equal(fs.statSync(new URL('../assets/projects/nvidia-dgx-jupyter-window.mp4', import.meta.url)).size, 2397885, 'cache-safe NVIDIA video is the Jupyter window demo');
 assert.doesNotMatch(html, /sticker-board|sticker-section|sb-sheet/, 'the removed sticker board is not loaded or rendered');
+assert.ok(fs.existsSync(new URL('../assets/experiments/ferry-building-collage.jpg', import.meta.url)), 'Ferry Building experiment image exists');
+assert.ok(fs.existsSync(new URL('../assets/experiments/parkinsons-phone-case.jpg', import.meta.url)), 'Parkinson’s phone case experiment image exists');
+assert.ok(fs.existsSync(new URL('../assets/experiments/rebuilt-3d-printer.jpg', import.meta.url)), '3D printer experiment image exists');
 
 console.log('project grid contract: ok');
