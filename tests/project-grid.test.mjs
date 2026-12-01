@@ -49,6 +49,7 @@ assert.deepEqual(
 assert.match(js, /name:\s*'Bean'/, 'Bean project is present');
 assert.match(js, /assets\/projects\/cady-blueberry\.mp4/, 'Cady uses a cache-safe CAD video URL');
 assert.match(js, /assets\/projects\/bean-research-launcher\.mp4/, 'Bean uses a cache-safe research launcher URL');
+assert.match(js, /assets\/projects\/nvidia-dgx-jupyter-window\.mp4/, 'NVIDIA uses a cache-safe Jupyter demo URL');
 assert.match(js, /Bean turns a notes app for laundries into artifacts\./, 'Bean explains the laundry notes-to-artifacts workflow');
 assert.match(html, /Building with intention and empathy\./, 'the intro restores the intention and empathy line');
 assert.ok(
@@ -93,6 +94,7 @@ assert.equal(fs.statSync(new URL('../assets/projects/lucid.mp4', import.meta.url
 assert.equal(fs.statSync(new URL('../assets/projects/cady-blueberry.mp4', import.meta.url)).size, 3326262, 'cache-safe Cady video is the Blueberry CAD demo');
 assert.equal(fs.statSync(new URL('../assets/projects/bean-research-launcher.mp4', import.meta.url)).size, 337704, 'cache-safe Bean video is the research launcher demo');
 assert.equal(fs.statSync(new URL('../assets/projects/nvidia.mp4', import.meta.url)).size, 2397885, 'NVIDIA uses the Jupyter window demo');
+assert.equal(fs.statSync(new URL('../assets/projects/nvidia-dgx-jupyter-window.mp4', import.meta.url)).size, 2397885, 'cache-safe NVIDIA video is the Jupyter window demo');
 assert.doesNotMatch(html, /sticker-board|sticker-section|sb-sheet/, 'the removed sticker board is not loaded or rendered');
 
 console.log('project grid contract: ok');

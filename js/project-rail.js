@@ -464,8 +464,8 @@
     {
       name: 'NVIDIA',
       description: 'At NVIDIA, I built a Jupyter notebook for the PR team.',
-      media: 'assets/projects/nvidia.mp4',
-      poster: 'assets/projects/nvidia-poster.jpg',
+      media: 'assets/projects/nvidia-dgx-jupyter-window.mp4',
+      poster: 'assets/projects/nvidia-dgx-jupyter-window-poster.jpg',
       width: 1920,
       height: 1080,
       scope: ['PUBLIC RELATIONS'],
