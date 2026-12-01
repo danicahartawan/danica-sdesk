@@ -37,10 +37,21 @@
     });
 
     if (firstBreak) {
+      var firstLineNodes = [];
+      var firstLineCursor = heroHeading.firstChild;
+      while (firstLineCursor && firstLineCursor !== firstBreak) {
+        firstLineNodes.push(firstLineCursor);
+        firstLineCursor = firstLineCursor.nextSibling;
+      }
+      var message = firstLineNodes.map(function (node) { return node.textContent; }).join('').trim();
+      var nameElement = firstLineNodes.find(function (node) {
+        return node.nodeType === Node.ELEMENT_NODE && node.matches('.homepage-header-text');
+      });
+      var name = nameElement ? nameElement.textContent.trim() : '';
+      var messageParts = window.PortfolioLayout.splitTypewriterMessage(message, name);
       var firstLineStart = heroHeading.firstChild;
       var typewriter = document.createElement('span');
       typewriter.className = 'hero-typewriter';
-      typewriter.setAttribute('aria-label', 'Hey, I’m Danica. Welcome to my desk!');
       heroHeading.insertBefore(typewriter, firstLineStart);
 
       while (typewriter.nextSibling && typewriter.nextSibling !== firstBreak) {
@@ -52,17 +63,20 @@
       ghost.setAttribute('aria-hidden', 'true');
       while (typewriter.firstChild) ghost.appendChild(typewriter.firstChild);
 
+      var accessibleCopy = document.createElement('span');
+      accessibleCopy.className = 'hero-typewriter-accessible';
+      accessibleCopy.textContent = message;
+
       var typed = document.createElement('span');
       typed.className = 'hero-typewriter-copy';
       typed.setAttribute('aria-hidden', 'true');
-      typed.innerHTML = '<span class="hero-typewriter-prefix"></span><span class="heading-style-logo homepage-header-text hero-typewriter-name"></span><span class="hero-typewriter-suffix"></span><span class="hero-typewriter-caret"></span>';
+      typed.innerHTML = '<span class="hero-typewriter-prefix"></span><span class="homepage-header-text hero-typewriter-name"></span><span class="hero-typewriter-suffix"></span><span class="hero-typewriter-caret"></span>';
+      typewriter.appendChild(accessibleCopy);
       typewriter.appendChild(ghost);
       typewriter.appendChild(typed);
 
-      var prefix = 'Hey, I’m ';
-      var name = 'Danica';
-      var suffix = '. Welcome to my desk!';
-      var message = prefix + name + suffix;
+      var prefix = messageParts.prefix;
+      var suffix = messageParts.suffix;
       var prefixNode = typed.querySelector('.hero-typewriter-prefix');
       var nameNode = typed.querySelector('.hero-typewriter-name');
       var suffixNode = typed.querySelector('.hero-typewriter-suffix');
@@ -181,6 +195,15 @@
     if (projectFilter) projectFilter.textContent = 'PROJECTS';
     if (experimentFilter) experimentFilter.textContent = 'EXPERIMENTS';
 
+    filterNav.setAttribute('role', 'tablist');
+    filterNav.setAttribute('aria-label', 'Portfolio category');
+    projectFilter.id = 'portfolio-tab-projects';
+    projectFilter.setAttribute('role', 'tab');
+    projectFilter.setAttribute('aria-controls', 'portfolio-project-panel');
+    experimentFilter.id = 'portfolio-tab-experiments';
+    experimentFilter.setAttribute('role', 'tab');
+    experimentFilter.setAttribute('aria-controls', 'portfolio-experiment-panel');
+
     var tabIndicator = document.createElement('span');
     tabIndicator.className = 'filter-tab-indicator';
     tabIndicator.setAttribute('aria-hidden', 'true');
@@ -188,6 +211,21 @@
     filterNav.appendChild(tabIndicator);
     var activeCategoryFilter = projectFilter;
     var categoryIsSwitching = false;
+
+    function updateTabAccessibility(activeFilter) {
+      [projectFilter, experimentFilter].forEach(function (filter) {
+        var isActive = filter === activeFilter;
+        filter.setAttribute('aria-selected', String(isActive));
+        filter.setAttribute('tabindex', isActive ? '0' : '-1');
+      });
+    }
+
+    function updatePanelAccessibility(category) {
+      if (projectGrid) projectGrid.setAttribute('aria-hidden', String(category !== 'work'));
+      if (experimentGrid) experimentGrid.setAttribute('aria-hidden', String(category !== 'play'));
+    }
+
+    updateTabAccessibility(projectFilter);
 
     function moveTabIndicator(activeFilter, shouldBounce) {
       if (!activeFilter) return;
@@ -214,6 +252,7 @@
       projectFilter.classList.toggle('text-color-alternate', activeFilter !== projectFilter);
       experimentFilter.classList.toggle('text-color-alternate', activeFilter !== experimentFilter);
       activeCategoryFilter = activeFilter;
+      updateTabAccessibility(activeFilter);
       moveTabIndicator(activeFilter, true);
 
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -221,6 +260,7 @@
           var categories = (item.getAttribute('data-category') || '').split(' ');
           item.classList.toggle('is-hidden', categories.indexOf(category) === -1);
         });
+        updatePanelAccessibility(category);
         window.dispatchEvent(new Event('resize'));
         return;
       }
@@ -243,6 +283,7 @@
           item.classList.add('is-switching-in');
           item.classList.remove('is-hidden');
         });
+        updatePanelAccessibility(category);
 
         window.requestAnimationFrame(function () {
           window.requestAnimationFrame(function () {
@@ -263,6 +304,26 @@
       showCategory(filter === projectFilter ? 'work' : 'play', filter);
     }, true);
 
+    filterNav.addEventListener('keydown', function (event) {
+      if (event.target !== projectFilter && event.target !== experimentFilter) return;
+      if (categoryIsSwitching) return;
+
+      var nextFilter;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        nextFilter = event.target === projectFilter ? experimentFilter : projectFilter;
+      } else if (event.key === 'Home') {
+        nextFilter = projectFilter;
+      } else if (event.key === 'End') {
+        nextFilter = experimentFilter;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      nextFilter.focus();
+      showCategory(nextFilter === projectFilter ? 'work' : 'play', nextFilter);
+    });
+
     window.addEventListener('resize', function () {
       moveTabIndicator(activeCategoryFilter, false);
     });
@@ -278,32 +339,63 @@
   var rail = document.querySelector('.currently-list');
   if (!wrapper || !rail) return;
 
-  rail.querySelectorAll('.home-index-item[data-category], .portfolio-grid-column').forEach(function (item) {
+  rail.querySelectorAll('.home-index-item[data-category], .portfolio-grid-column, .portfolio-grid-set').forEach(function (item) {
     item.remove();
   });
 
-  var portfolioColumns = [document.createElement('div'), document.createElement('div')];
-  portfolioColumns.forEach(function (column, index) {
-    column.className = 'portfolio-grid-column portfolio-grid-column-' + (index + 1);
-    rail.appendChild(column);
-  });
+  var projectGrid = document.createElement('div');
+  projectGrid.className = 'portfolio-grid-set portfolio-project-grid';
+  projectGrid.id = 'portfolio-project-panel';
+  projectGrid.setAttribute('role', 'tabpanel');
+  projectGrid.setAttribute('aria-labelledby', 'portfolio-tab-projects');
+  projectGrid.setAttribute('aria-hidden', 'false');
+  rail.appendChild(projectGrid);
+
+  var experimentGrid = document.createElement('div');
+  experimentGrid.className = 'portfolio-grid-set portfolio-experiment-grid';
+  experimentGrid.id = 'portfolio-experiment-panel';
+  experimentGrid.setAttribute('role', 'tabpanel');
+  experimentGrid.setAttribute('aria-labelledby', 'portfolio-tab-experiments');
+  experimentGrid.setAttribute('aria-hidden', 'true');
+  rail.appendChild(experimentGrid);
+
+  function renderPortfolioGrid(grid, cards, category) {
+    var columnCount = window.PortfolioLayout.getColumnCount(category, window.innerWidth);
+    if (grid.getAttribute('data-column-count') === String(columnCount)) return;
+
+    var focusedElement = grid.contains(document.activeElement) ? document.activeElement : null;
+    grid.querySelectorAll(':scope > .portfolio-grid-column').forEach(function (column) {
+      column.remove();
+    });
+    grid.setAttribute('data-column-count', String(columnCount));
+    grid.style.setProperty('--portfolio-columns', columnCount);
+
+    window.PortfolioLayout.distributeItems(cards, columnCount).forEach(function (columnCards, columnIndex) {
+      var column = document.createElement('div');
+      column.className = 'portfolio-grid-column portfolio-grid-column-' + (columnIndex + 1);
+      if (category === 'play') column.setAttribute('aria-hidden', 'true');
+      columnCards.forEach(function (card) { column.appendChild(card); });
+      grid.appendChild(column);
+    });
+
+    if (focusedElement && grid.contains(focusedElement)) {
+      focusedElement.focus({ preventScroll: true });
+    }
+  }
+
+  var projectCards = [];
+  var experimentCards = [];
 
   var projects = [
     {
       name: 'Cady',
       description: 'I&rsquo;m building Cady, a CAD tool that is actually useful for beginner designers and engineers.',
-      media: 'assets/projects/cady.mp4',
-      poster: 'assets/projects/cady-poster.jpg',
+      media: 'assets/projects/cady-blueberry.mp4',
+      poster: 'assets/projects/cady-blueberry-poster.jpg',
+      width: 1920,
+      height: 1080,
       scope: ['BEGINNER DESIGNERS + ENGINEERS'],
       className: 'is-cady',
-      layout: 'square'
-    },
-    {
-      name: 'Bean',
-      description: 'Bean turns sketches and natural-language instructions into editable CAD geometry.',
-      media: 'assets/projects/bean.mp4',
-      poster: 'assets/projects/bean-poster.jpg',
-      scope: ['AI + CAD'],
       layout: 'landscape'
     },
     {
@@ -315,6 +407,8 @@
       ],
       media: 'assets/projects/moldable.mp4',
       poster: 'assets/projects/moldable-poster.jpg',
+      width: 1920,
+      height: 1080,
       scope: ['MY GRANDMA'],
       layout: 'landscape'
     },
@@ -323,7 +417,19 @@
       description: 'At Lucid Motors, I deployed an internal long-running research tool in three weeks.',
       media: 'assets/projects/lucid.mp4',
       poster: 'assets/projects/lucid-poster.jpg',
+      width: 1920,
+      height: 1080,
       scope: ['NON-TECHNICAL RESEARCHERS'],
+      layout: 'landscape'
+    },
+    {
+      name: 'Bean',
+      description: 'Bean turns a notes app for laundries into artifacts.',
+      media: 'assets/projects/bean-research-launcher.mp4',
+      poster: 'assets/projects/bean-research-launcher-poster.jpg',
+      width: 1280,
+      height: 720,
+      scope: ['AI + CAD'],
       layout: 'landscape'
     },
     {
@@ -331,6 +437,8 @@
       description: 'I built a real-life Pixar lamp.',
       media: 'assets/projects/luxo.mp4',
       poster: 'assets/projects/luxo-poster.jpg',
+      width: 800,
+      height: 800,
       scope: ['PERSONAL + CONSUMER AI'],
       layout: 'square'
     },
@@ -338,6 +446,8 @@
       name: 'Toko',
       description: 'I built Toko for 4+ startups to create visual technical documentation and triage customer support.',
       image: 'assets/projects/toko.png',
+      width: 2380,
+      height: 2380,
       scope: ['STARTUPS'],
       layout: 'square'
     },
@@ -346,6 +456,8 @@
       description: 'I built Yarn with 40+ Berkeley Journalism students, exploring the intersection of local AI and physical + digital research notes.',
       media: 'assets/projects/yarn.mp4',
       poster: 'assets/projects/yarn-poster.jpg',
+      width: 1920,
+      height: 1080,
       scope: ['JOURNALISTS'],
       layout: 'landscape'
     },
@@ -354,21 +466,22 @@
       description: 'At NVIDIA, I built a Jupyter notebook for the PR team.',
       media: 'assets/projects/nvidia.mp4',
       poster: 'assets/projects/nvidia-poster.jpg',
+      width: 1920,
+      height: 1080,
       scope: ['PUBLIC RELATIONS'],
       layout: 'landscape'
     }
   ];
 
-  projects.forEach(function (project, projectIndex) {
+  projects.forEach(function (project) {
     var card = document.createElement('article');
     card.className = 'home-index-item portfolio-project project-layout-' + project.layout + (project.className ? ' ' + project.className : '');
     card.setAttribute('data-category', 'work');
     card.setAttribute('aria-label', project.name + ': ' + project.description.replace(/&rsquo;/g, '’'));
-    card.style.setProperty('--card-order', projectIndex);
 
     var media = project.media
-      ? '<video autoplay loop muted playsinline preload="metadata" poster="' + project.poster + '" aria-label="' + project.name + ' project demo"><source src="' + project.media + '" type="video/mp4"></video>'
-      : '<img src="' + project.image + '" loading="lazy" alt="' + project.name + ' project preview">';
+      ? '<video autoplay loop muted playsinline preload="metadata" width="' + project.width + '" height="' + project.height + '" poster="' + project.poster + '" aria-label="' + project.name + ' project demo"><source src="' + project.media + '" type="video/mp4"></video>'
+      : '<img src="' + project.image + '" loading="lazy" width="' + project.width + '" height="' + project.height + '" alt="' + project.name + ' project preview">';
 
     var projectLinks = project.links
       ? ' <span class="project-description-links">' + project.links.map(function (link) {
@@ -377,7 +490,7 @@
       : '';
 
     card.innerHTML = [
-      '<div class="home-index-media"><div class="work-video">', media, '</div></div>',
+      '<div class="home-index-media" style="--media-aspect: ' + project.width + ' / ' + project.height + '"><div class="work-video">', media, '</div></div>',
       '<div class="work-index-caption">',
         '<div class="project-card-heading">',
           '<h2 class="project-card-title">', project.name, '</h2>',
@@ -386,46 +499,69 @@
         '<div class="project-card-description">', project.description, projectLinks, '</div>',
       '</div>'
     ].join('');
-    portfolioColumns[projectIndex % 2].appendChild(card);
+    projectCards.push(card);
   });
 
   var experiments = [
     {
       caption: 'Recently got into making my own journals',
-      image: 'assets/experiments/journals.jpg'
+      image: 'assets/experiments/journals.jpg',
+      width: 1206,
+      height: 1449
     },
     {
       caption: 'YouTube channel!',
-      image: 'assets/experiments/youtube-poster.jpg'
+      image: 'assets/experiments/youtube-poster.jpg',
+      width: 1400,
+      height: 765
     },
     {
       caption: 'Exploring building lots of software and hardware for normal people - freelance work',
       media: 'assets/experiments/freelance.mp4',
-      poster: 'assets/experiments/freelance-poster.jpg'
+      poster: 'assets/experiments/freelance-poster.jpg',
+      width: 1000,
+      height: 602
     },
-    { caption: 'Teaching my first class at Berkeley', image: 'assets/experiments/teaching.jpg' },
-    { caption: 'My first mentor', image: 'assets/experiments/mentor.jpg' },
-    { caption: 'Snowboarding', image: 'assets/experiments/snowboarding.jpg' },
-    { caption: 'Pottery is my first love', image: 'assets/experiments/pottery.jpg' },
-    { caption: 'Honors thesis otw', image: 'assets/experiments/thesis.jpg' }
+    { caption: 'Teaching my first class at Berkeley', image: 'assets/experiments/teaching.jpg', width: 1400, height: 1050 },
+    { caption: 'My first mentor', image: 'assets/experiments/mentor.jpg', width: 1400, height: 1050 },
+    { caption: 'Snowboarding', image: 'assets/experiments/snowboarding.jpg', width: 1400, height: 1050 },
+    { caption: 'Pottery is my first love', image: 'assets/experiments/pottery.jpg', width: 1400, height: 1050 },
+    { caption: 'Honors thesis otw', image: 'assets/experiments/thesis.jpg', width: 1050, height: 1400 }
   ];
 
-  experiments.forEach(function (experiment, experimentIndex) {
+  experiments.forEach(function (experiment) {
     var card = document.createElement('article');
-    card.className = 'home-index-item portfolio-experiment project-layout-square is-hidden';
+    card.className = 'home-index-item portfolio-experiment is-hidden';
     card.setAttribute('data-category', 'play');
     card.setAttribute('aria-label', experiment.caption);
-    card.style.setProperty('--card-order', projects.length + experimentIndex);
 
     var media = experiment.media
-      ? '<video autoplay loop muted playsinline preload="metadata" poster="' + experiment.poster + '" aria-label="' + experiment.caption + '"><source src="' + experiment.media + '" type="video/mp4"></video>'
-      : '<img src="' + experiment.image + '" loading="lazy" alt="' + experiment.caption + '">';
+      ? '<video autoplay loop muted playsinline preload="metadata" width="' + experiment.width + '" height="' + experiment.height + '" poster="' + experiment.poster + '" aria-label="' + experiment.caption + '"><source src="' + experiment.media + '" type="video/mp4"></video>'
+      : '<img src="' + experiment.image + '" loading="lazy" width="' + experiment.width + '" height="' + experiment.height + '" alt="' + experiment.caption + '">';
 
     card.innerHTML = [
       '<div class="currently-item-media">', media, '</div>',
-      '<div class="currently-item-caption"><h2 class="project-card-title">', experiment.caption, '</h2><div class="project-card-category">EXPERIMENT</div></div>'
+      '<div class="currently-item-caption"><h2 class="experiment-card-title">', experiment.caption, '</h2><div class="experiment-card-category">EXPERIMENT</div></div>'
     ].join('');
-    portfolioColumns[experimentIndex % 2].appendChild(card);
+    experimentCards.push(card);
+  });
+
+  var accessibleExperimentList = document.createElement('ol');
+  accessibleExperimentList.className = 'portfolio-experiment-accessible-list';
+  accessibleExperimentList.setAttribute('aria-label', 'Experiments');
+  window.PortfolioLayout.getAccessibleLabels(experiments).forEach(function (label) {
+    var listItem = document.createElement('li');
+    listItem.textContent = label;
+    accessibleExperimentList.appendChild(listItem);
+  });
+  experimentGrid.appendChild(accessibleExperimentList);
+
+  renderPortfolioGrid(projectGrid, projectCards, 'work');
+  renderPortfolioGrid(experimentGrid, experimentCards, 'play');
+
+  window.addEventListener('resize', function () {
+    renderPortfolioGrid(projectGrid, projectCards, 'work');
+    renderPortfolioGrid(experimentGrid, experimentCards, 'play');
   });
 
   if (!document.getElementById('about')) {

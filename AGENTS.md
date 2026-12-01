@@ -26,27 +26,31 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 
 - Preserve the compact editorial character of the layout.
 - Keep the intro typography at its current scale; avoid oversized text and excessive whitespace.
-- Use the display typeface selectively for the hero name and emphasized phrases. Keep “Danica Hartawan” in the About paragraph in the same font as the surrounding body copy.
-- Preserve the short typewriter introduction on the first hero line, including the display typeface for Danica's name and reduced-motion fallback.
+- Use Newsreader for the complete homepage intro, including Danica's name and the medium-weight emphasized sentence. Keep “Danica Hartawan” in the About paragraph in the same font as the surrounding body copy.
+- Preserve the short typewriter introduction on the first hero line, including its Newsreader styling and reduced-motion fallback.
+- Preserve the closing hero line “Building with intention and empathy.”
 - Keep desk objects grouped along the outer edges so the intro remains readable.
 - Keep the pen in the lower-left desk cluster and the watch in the upper-left cluster, outside the intro copy.
 - Keep Nudge and the watch together in the upper-left desk cluster, and keep the folder toward the right edge without overlapping AirDrop.
 - Keep inactive project/experiment cards out of the grid flow and interaction order.
 - When switching PROJECTS and EXPERIMENTS, fade and drift the outgoing cards away before revealing the incoming cards with a gentle stagger. Preserve the reduced-motion fallback.
 - Preserve the small blue indicator beneath PROJECTS/EXPERIMENTS; it slides to the active tab and bounces once, with a reduced-motion fallback.
+- Keep PROJECTS/EXPERIMENTS exposed as an accessible tablist with arrow-key navigation and only the active panel available to assistive technology. The experiment masonry keeps a visually hidden source-ordered list so its chronology is not scrambled by the visual columns.
 - Project cards use their source media aspect ratios and compact reference-style captions: project name on the left, category metadata on the right, and the short description below.
 - Desktop and tablet layouts use two independent project columns; narrow screens flatten those columns into one source-ordered list.
+- Experiments use a full-width, source-ratio masonry layout: four independent columns on desktop, two on tablet, and one source-ordered column on mobile. Keep the compact stacked captions beneath each image or video.
 - The project section follows normal vertical page flow so the in-page About section arrives immediately after the selected work.
 
 ## Important files
 
-- `css/project-rail.css` — portfolio-specific layout, typography, desk-object placement, two-column card grid, captions, switching motion, and responsive behavior.
-- `js/project-rail.js` — navigation customization, Berkeley clock, project and experiment card data (including optional inline project links and layout hooks), filters, and column rendering.
+- `css/project-rail.css` — portfolio-specific layout, Newsreader intro typography, desk-object placement, bounded two-column projects, full-width experiment masonry, captions, switching motion, and responsive behavior.
+- `js/portfolio-layout.js` — tested responsive column counts, round-robin masonry distribution, and hero typewriter text splitting.
+- `js/project-rail.js` — navigation customization, Berkeley clock, project and experiment card data (including optional inline project links, source dimensions, and layout hooks), filters, and responsive column rendering.
 - `js/desk-decor.js` — desk-object markup and reveal behavior.
 - `js/scheduler-widget.js` — expandable meeting widget and the three calendar-derived suggestion slots.
 - `assets/desk/` — desk-object images.
 - `assets/danica-about-photo.png` — portrait used in the homepage About section and legacy About page.
-- `assets/projects/` — optimized project demos and poster frames for Cady, Bean, Lucid, Luxo, Toko, Moldable, Yarn, and NVIDIA. Bean uses the Blueberry CAD demo; Moldable, Lucid, Yarn, and NVIDIA use the newer Drive-supplied landscape demos.
+- `assets/projects/` — optimized project demos and poster frames for Cady, Bean, Lucid, Luxo, Toko, Moldable, Yarn, and NVIDIA. Cady uses the Blueberry CAD demo, Bean uses the research-launcher demo, and NVIDIA uses the Jupyter-window demo.
 - `assets/experiments/` — optimized personal experiment imagery plus the YouTube demo and poster.
 
 ## Editing guidelines
@@ -56,7 +60,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Do not enlarge project cards unless Danica explicitly requests it.
 - When changing a project, update its image, headline, link, and metadata together.
 - Keep Moldable's underlined `moldable.kitchen` and `build vlog` links beside its description.
-- Keep the homepage project order: Cady, Bean, Moldable, Lucid, Luxo, Toko, Yarn, NVIDIA.
+- Keep the homepage project order: Cady, Moldable, Lucid, Bean, Luxo, Toko, Yarn, NVIDIA.
 - Keep the canonical URL and Open Graph/Twitter metadata pointed at `danicahartawan.work`; never reuse cloned-site titles, descriptions, icons, or preview images.
 - Keep the document, Open Graph, and Twitter title exactly `Danica's desk`.
 - Keep API secrets out of client-side code. The scheduling widget uses fixed calendar-derived slots and a mailto handoff; update its slot data when Danica provides a newer calendar.

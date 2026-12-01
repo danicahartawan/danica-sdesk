@@ -1,23 +1,98 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
+await import('../js/portfolio-layout.js');
+
+const { distributeItems, getAccessibleLabels, getColumnCount, splitTypewriterMessage } = globalThis.PortfolioLayout;
 const js = fs.readFileSync(new URL('../js/project-rail.js', import.meta.url), 'utf8');
 const css = fs.readFileSync(new URL('../css/project-rail.css', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+assert.deepEqual(
+  distributeItems(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], 4),
+  [['a', 'e'], ['b', 'f'], ['c', 'g'], ['d', 'h']],
+  'desktop experiments distribute round-robin across four independent columns'
+);
+assert.deepEqual(
+  distributeItems(['a', 'b', 'c', 'd', 'e'], 2),
+  [['a', 'c', 'e'], ['b', 'd']],
+  'tablet experiments distribute round-robin across two independent columns'
+);
+assert.deepEqual(
+  distributeItems(['a', 'b', 'c'], 1),
+  [['a', 'b', 'c']],
+  'mobile experiments return to one source-ordered column'
+);
+assert.equal(getColumnCount('work', 1440), 2, 'projects stay at two columns on desktop');
+assert.equal(getColumnCount('work', 561), 2, 'projects stay at two columns just above the narrow breakpoint');
+assert.equal(getColumnCount('work', 560), 1, 'projects collapse at the narrow breakpoint');
+assert.equal(getColumnCount('play', 1200), 4, 'experiments switch to four columns at the desktop breakpoint');
+assert.equal(getColumnCount('play', 1199), 2, 'experiments remain two columns just below desktop');
+assert.equal(getColumnCount('play', 900), 2, 'experiments use two columns on tablet');
+assert.equal(getColumnCount('play', 768), 2, 'experiments switch to two columns at the tablet breakpoint');
+assert.equal(getColumnCount('play', 767), 1, 'experiments use one column just below tablet');
+assert.deepEqual(
+  getAccessibleLabels([
+    { caption: 'journals' },
+    { caption: 'YouTube' },
+    { caption: 'freelance' }
+  ]),
+  ['journals', 'YouTube', 'freelance'],
+  'accessible experiment labels preserve chronology independently of visual columns'
+);
+assert.deepEqual(
+  splitTypewriterMessage('Hey, I’m Danica.', 'Danica'),
+  { prefix: 'Hey, I’m ', name: 'Danica', suffix: '.' },
+  'typewriter derives its parts from the visible intro instead of stale hardcoded copy'
+);
 
 assert.match(js, /name:\s*'Bean'/, 'Bean project is present');
-assert.match(js, /assets\/projects\/bean\.mp4/, 'Bean uses the local project video');
+assert.match(js, /assets\/projects\/cady-blueberry\.mp4/, 'Cady uses a cache-safe CAD video URL');
+assert.match(js, /assets\/projects\/bean-research-launcher\.mp4/, 'Bean uses a cache-safe research launcher URL');
+assert.match(js, /Bean turns a notes app for laundries into artifacts\./, 'Bean explains the laundry notes-to-artifacts workflow');
+assert.match(html, /Building with intention and empathy\./, 'the intro restores the intention and empathy line');
+assert.ok(
+  js.indexOf("name: 'Cady'") < js.indexOf("name: 'Moldable'") &&
+  js.indexOf("name: 'Moldable'") < js.indexOf("name: 'Lucid'") &&
+  js.indexOf("name: 'Lucid'") < js.indexOf("name: 'Bean'"),
+  'featured projects begin Cady, Moldable, Lucid, then Bean'
+);
+assert.match(js, /width:\s*1920,\s*height:\s*1080/, 'landscape projects declare their source dimensions');
+assert.match(js, /width:\s*800,\s*height:\s*800/, 'square projects declare their source dimensions');
+assert.match(js, /--media-aspect:\s*'\s*\+\s*project\.width\s*\+\s*'\s*\/\s*'\s*\+\s*project\.height/, 'project cards pass their source aspect ratio to CSS');
+assert.match(js, /width="'\s*\+\s*project\.width/, 'project videos render with an intrinsic width');
+assert.match(js, /height="'\s*\+\s*project\.height/, 'project videos render with an intrinsic height');
 assert.match(js, /project-card-title/, 'project cards render a title row');
 assert.match(js, /project-card-category/, 'project cards render category metadata');
-assert.match(js, /--card-order/, 'cards expose their source order to the responsive layout');
+assert.doesNotMatch(js, /--card-order/, 'removed card-order metadata is not left behind after responsive reflow changed');
 assert.doesNotMatch(js, /rail\.scrollLeft|project-rail-distance/, 'horizontal scroll translation is removed');
+assert.match(js, /hero-typewriter-accessible/, 'typewriter keeps a dedicated accessible copy');
+assert.doesNotMatch(js, /typewriter\.setAttribute\('aria-label'/, 'generic typewriter span does not rely on aria-label for its accessible name');
+assert.match(js, /portfolio-experiment-accessible-list/, 'experiment chronology has a source-ordered accessible list');
+assert.match(js, /aria-selected/, 'category tabs expose their selected state');
+assert.ok(
+  html.indexOf('js/portfolio-layout.js') < html.indexOf('js/project-rail.js'),
+  'layout helpers load before the renderer that consumes them'
+);
 
-assert.match(css, /grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/, 'desktop project layout uses two columns');
-assert.match(css, /@media \(max-width:\s*560px\)[\s\S]*grid-template-columns:\s*minmax\(0,\s*1fr\)/, 'mobile project layout uses one column');
-assert.match(css, /@media \(max-width:\s*560px\)[\s\S]*\.portfolio-grid-column\s*\{[\s\S]*display:\s*contents/, 'mobile flattens desktop columns to restore source order');
-assert.match(css, /order:\s*var\(--card-order\)/, 'mobile cards use their source order');
-assert.match(css, /\.project-card-title\s*\{[\s\S]*font-family:\s*var\(--font-family--heading/, 'card titles use the restrained heading face');
+assert.match(css, /\.portfolio-project-grid/, 'projects have their own bounded grid');
+assert.match(css, /\.portfolio-project-grid\s*\{[\s\S]*width:\s*min\(100%,\s*74rem\)/, 'the desktop project grid stays compact');
+assert.match(css, /\.portfolio-project \.home-index-media\s*\{[\s\S]*aspect-ratio:\s*var\(--media-aspect\)/, 'project cards use each source media aspect ratio');
+assert.match(css, /\.portfolio-experiment-grid/, 'experiments have their own full-width masonry grid');
+assert.match(css, /\.portfolio-experiment (?:img|video),?[\s\S]{0,320}height:\s*auto/, 'experiment media keeps its source aspect ratio');
+assert.match(css, /--project-title-size:\s*1rem/, 'project captions define one shared title size');
+assert.match(css, /--project-meta-size:\s*0\.72rem/, 'project captions define one shared metadata size');
+assert.match(css, /--project-description-size:\s*0\.78rem/, 'project captions define one shared description size');
+assert.match(css, /\.project-card-title\s*\{[\s\S]*font-family:\s*"Albert Sans"/, 'card titles use the same sans family as project captions');
+assert.match(css, /\.project-card-category\s*\{[\s\S]*font-family:\s*"Albert Sans"/, 'project metadata uses the same sans family as project captions');
+assert.match(css, /\.project-card-description\s*\{[\s\S]*font-family:\s*"Albert Sans"/, 'project descriptions use the same sans family as project captions');
 assert.match(css, /\.is-hidden\s*\{[\s\S]*display:\s*none/, 'hidden category cards leave grid flow');
 
 assert.ok(fs.existsSync(new URL('../assets/projects/bean.mp4', import.meta.url)), 'Bean video exists');
+assert.equal(fs.statSync(new URL('../assets/projects/lucid.mp4', import.meta.url)).size, 3716676, 'Lucid uses the latest Drive video');
+assert.equal(fs.statSync(new URL('../assets/projects/cady-blueberry.mp4', import.meta.url)).size, 3326262, 'cache-safe Cady video is the Blueberry CAD demo');
+assert.equal(fs.statSync(new URL('../assets/projects/bean-research-launcher.mp4', import.meta.url)).size, 337704, 'cache-safe Bean video is the research launcher demo');
+assert.equal(fs.statSync(new URL('../assets/projects/nvidia.mp4', import.meta.url)).size, 2397885, 'NVIDIA uses the Jupyter window demo');
+assert.doesNotMatch(html, /sticker-board|sticker-section|sb-sheet/, 'the removed sticker board is not loaded or rendered');
 
 console.log('project grid contract: ok');

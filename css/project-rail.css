@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
 
 html {
   scroll-behavior: smooth;
@@ -306,17 +306,26 @@ html {
   transform: translate(-50%, -50%);
 }
 
+.hero-intro-wrapper .heading-style-h5 {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+
 .hero-emphasis {
-  font-family: var(--font-family--logo, "new-kansas-extra-swash", serif);
+  font-family: inherit;
   font-size: 1em;
   line-height: inherit;
-  font-weight: var(--_typography---logo--logo-font-weight, 400);
+  font-weight: 500;
   letter-spacing: inherit;
 }
 
 .hero-intro-wrapper .homepage-header-text {
+  font-family: inherit !important;
   font-size: 1em !important;
   line-height: inherit !important;
+  font-weight: inherit !important;
   vertical-align: baseline;
 }
 
@@ -324,6 +333,19 @@ html {
   position: relative;
   display: inline-block;
   text-align: left;
+}
+
+.hero-typewriter-accessible,
+.portfolio-experiment-accessible-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .hero-typewriter-ghost {
@@ -485,7 +507,7 @@ html {
 
 @media (min-width: 1200px) {
   .hero-closing-line {
-    white-space: nowrap;
+    white-space: normal;
   }
 }
 
@@ -615,22 +637,42 @@ html {
 }
 
 .currently-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  column-gap: clamp(0.75rem, 1.25vw, 1rem);
-  width: min(100%, 86.75rem);
+  display: block;
+  width: 100%;
   height: auto;
-  margin-inline: auto;
   padding: clamp(1.5rem, 4vh, 2.5rem) var(--_layout---spacing--global-padding, 2.5rem) 0;
   overflow: visible;
+}
+
+.portfolio-grid-set {
+  display: grid;
+  grid-template-columns: repeat(var(--portfolio-columns, 1), minmax(0, 1fr));
+  align-items: start;
+  width: 100%;
+}
+
+.portfolio-project-grid {
+  width: min(100%, 74rem);
+  margin-inline: auto;
+  column-gap: clamp(0.75rem, 1.25vw, 1rem);
+}
+
+.portfolio-experiment-grid {
+  column-gap: clamp(0.75rem, 1.15vw, 1.1rem);
 }
 
 .portfolio-grid-column {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.6rem, 3vw, 2.6rem);
   min-width: 0;
+}
+
+.portfolio-project-grid .portfolio-grid-column {
+  gap: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+.portfolio-experiment-grid .portfolio-grid-column {
+  gap: clamp(1.1rem, 2vw, 1.8rem);
 }
 
 .currently-list .home-index-item[data-category] {
@@ -689,14 +731,8 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   background: #f2f0eb;
 }
 
-.currently-list .project-layout-square .home-index-media,
-.currently-list .project-layout-square .currently-item-media {
-  aspect-ratio: 1;
-}
-
-.currently-list .project-layout-landscape .home-index-media,
-.currently-list .project-layout-landscape .currently-item-media {
-  aspect-ratio: 16 / 9;
+.currently-list .portfolio-project .home-index-media {
+  aspect-ratio: var(--media-aspect);
 }
 
 .currently-list .home-index-item[data-category="work"] .work-video,
@@ -734,29 +770,52 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 }
 
 .currently-list .portfolio-experiment .currently-item-media {
-  aspect-ratio: 1;
   width: 100%;
   height: auto;
   overflow: hidden;
   border-radius: 0;
+  background: #f2f0eb;
 }
 
 .currently-list .portfolio-experiment img,
 .currently-list .portfolio-experiment video {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .currently-list .portfolio-experiment .currently-item-caption {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.65rem;
-  padding-inline: 0.15rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.08rem;
+  margin-top: 0.5rem;
+  padding-inline: 0.1rem;
   text-align: left;
+}
+
+.currently-list .experiment-card-title,
+.currently-list .experiment-card-category {
+  margin: 0;
+  font-family: "Albert Sans", Arial, sans-serif;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.currently-list .experiment-card-title {
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  color: color-mix(in srgb, var(--_theme---text--primary, #111) 76%, transparent);
+}
+
+.currently-list .experiment-card-category {
+  font-size: clamp(0.66rem, 0.8vw, 0.75rem);
+  line-height: 1.3;
+  letter-spacing: 0.045em;
+  color: color-mix(in srgb, var(--_theme---text--primary, #111) 43%, transparent);
+  text-transform: uppercase;
 }
 
 .currently-list .home-index-item[data-category="work"] .work-index-caption,
@@ -786,6 +845,9 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 }
 
 .currently-list .home-index-item[data-category="work"] .work-index-caption {
+  --project-title-size: 1rem;
+  --project-meta-size: 0.72rem;
+  --project-description-size: 0.78rem;
   width: 100%;
   margin-top: 0.65rem;
   padding-inline: 0.15rem;
@@ -801,21 +863,22 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 .currently-list .project-card-title {
   min-width: 0;
   margin: 0;
-  font-family: var(--font-family--heading, "new-kansas", Georgia, serif);
-  font-size: clamp(1rem, 1.35vw, 1.22rem);
-  line-height: 1.12;
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-family: "Albert Sans", Arial, sans-serif;
+  font-size: var(--project-title-size);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.015em;
   color: color-mix(in srgb, var(--_theme---text--primary, #111) 76%, transparent);
   text-wrap: pretty;
 }
 
 .currently-list .project-card-category {
   flex: 0 0 auto;
-  font-family: "Arial Narrow", "Albert Sans", Arial, sans-serif;
-  font-size: clamp(0.68rem, 1vw, 0.86rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-family: "Albert Sans", Arial, sans-serif;
+  font-size: var(--project-meta-size);
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: 0.015em;
   color: color-mix(in srgb, var(--_theme---text--primary, #111) 43%, transparent);
   text-align: right;
   text-transform: uppercase;
@@ -825,7 +888,8 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 .currently-list .project-card-description {
   max-width: 40rem;
   margin-top: 0.35rem;
-  font-size: 0.78rem;
+  font-family: "Albert Sans", Arial, sans-serif;
+  font-size: var(--project-description-size);
   line-height: 1.35;
   letter-spacing: -0.01em;
   color: color-mix(in srgb, var(--_theme---text--primary, #111) 58%, transparent);
@@ -834,25 +898,11 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 
 @media (max-width: 560px) {
   .currently-list {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.6rem;
     padding: 1.5rem 1rem 0;
   }
 
-  .portfolio-grid-column {
-    display: contents;
-  }
-
-  .currently-list .home-index-item[data-category] {
-    order: var(--card-order);
-  }
-
-  .currently-list .project-card-title {
-    font-size: 1rem;
-  }
-
-  .currently-list .project-card-description {
-    font-size: 0.75rem;
+  .currently-list .experiment-card-title {
+    font-size: 0.9rem;
   }
 }
 
