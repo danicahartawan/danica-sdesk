@@ -637,7 +637,15 @@ html {
 }
 
 .danica-about-copy {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
   text-wrap: pretty;
+}
+
+.danica-recently-label {
+  font-family: "Albert Sans", Arial, sans-serif;
 }
 
 @media (max-width: 767px) {

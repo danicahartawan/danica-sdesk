@@ -333,7 +333,7 @@
     },
     {
       name: 'Moldable',
-      description: "Moldable is a way to preserve grandma's recipe and adapt it abroad.",
+      description: "Moldable is a way to preserve grandma's recipe and adapt it abroad. Honor Award · SVSD.",
       links: [
         { label: 'moldable.kitchen', href: 'https://moldable.kitchen/' },
         { label: 'build vlog', href: 'https://youtu.be/CLfPRAAfsF8?si=2mQRQebrZyWqBuQX' }
@@ -342,7 +342,7 @@
       poster: 'assets/projects/moldable-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['Honor Award · SVSD'],
+      scope: ['My Grandma'],
       layout: 'landscape'
     },
     {
