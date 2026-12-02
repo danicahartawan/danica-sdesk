@@ -63,8 +63,9 @@ assert.match(
   /I&rsquo;ve spent time at the desks of engineers, journalists, designers and researchers, building new tools for the way they work\./,
   'the intro describes the desks where Danica has worked'
 );
-assert.match(html, /I like making things for people who make things\./, 'the animated tagline uses the revised making statement');
+assert.match(html, /I make things for people who make things\./, 'the animated tagline uses the revised making statement');
 assert.match(html, /I study cognition and mechanical engineering at UC Berkeley\. Oh, and I love making videos\./, 'the intro closes with Danica’s studies and videos');
+assert.match(js, /I study how humans learn through active manipulation of 3D environments/, 'the About section uses the revised BAIR research description');
 assert.doesNotMatch(html, /<br><br>Building with intention and empathy\./, 'the previous standalone closing line is removed');
 assert.ok(
   js.indexOf("name: 'NVIDIA'") < js.indexOf("name: 'Blueberry'") &&

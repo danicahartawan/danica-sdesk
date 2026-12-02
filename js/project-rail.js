@@ -531,7 +531,7 @@
                     '<li>Previously, a Technical Product Intern at NVIDIA working on AI for knowledge workers and the open model ecosystem.</li>',
                     '<li>Building Blueberry, a tool I very much needed, aiming to bring back creative freedom to engineers and designers through CAD.</li>',
                     '<li>Teaching my first class on Alzheimer&rsquo;s.</li>',
-                    '<li>Doing lots of research at my BAIR lab on children&rsquo;s pedagogy and vLLM model training.</li>',
+                    '<li>I study how humans learn through active manipulation of 3D environments to inform the training of world-action models that learn spatial and causal relationships through interaction.</li>',
                     '<li>Analog journaling and reading non-fiction books, making video journals obsessively, caring for my 14 tortoises, and making a mean coffee.</li>',
                   '</ul>',
                 '</div>',

@@ -935,6 +935,11 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 }
 
 @media (max-width: 560px) {
+  .hero-string-tagline-svg text {
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+  }
+
   .currently-list {
     padding: 1.5rem 1rem 0;
   }
