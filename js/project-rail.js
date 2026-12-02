@@ -342,12 +342,12 @@
       poster: 'assets/projects/moldable-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['My Grandma'],
+      scope: ['Honor Award · SVSD'],
       layout: 'landscape'
     },
     {
       name: 'Lucid',
-      description: 'At Lucid Motors, I deployed an internal long-running research tool in three weeks.',
+      description: 'I spent three weeks building a research agent for people who don&rsquo;t write code, in production internally at Lucid.',
       media: 'assets/projects/lucid.mp4',
       poster: 'assets/projects/lucid-poster.jpg',
       width: 1920,
@@ -379,8 +379,8 @@
       layout: 'square'
     },
     {
-      name: 'Toko',
-      description: 'I built Toko with 4+ early-stage startups to make technical knowledge easier to share and customer support easier to navigate.',
+      name: 'Toko and Nudge',
+      description: 'Freshman year, I built Toko for 4+ startups to create visual technical documentation and triage customer support. Nudge is a product I&rsquo;ve sold that explores technical documentation as a cursor.',
       image: 'assets/projects/toko.png',
       width: 2380,
       height: 2380,

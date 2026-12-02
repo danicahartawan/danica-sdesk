@@ -51,7 +51,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - `js/scheduler-widget.js` — expandable meeting widget and the three calendar-derived suggestion slots.
 - `assets/desk/` — desk-object images.
 - `assets/danica-about-photo.png` — portrait used in the homepage About section and legacy About page.
-- `assets/projects/` — optimized project demos and poster frames for Blueberry, Bean, Lucid, Luxo, Toko, Moldable, Yarn, and NVIDIA. Blueberry uses the CAD demo, Bean uses the research-launcher demo, and NVIDIA uses the Jupyter-window demo.
+- `assets/projects/` — optimized project demos and poster frames for Blueberry, Bean, Lucid, Luxo, Toko and Nudge, Moldable, Yarn, and NVIDIA. Blueberry uses the CAD demo, Bean uses the research-launcher demo, and NVIDIA uses the Jupyter-window demo.
 - `assets/experiments/` — optimized personal experiment imagery plus the YouTube demo and poster.
 
 ## Editing guidelines
@@ -61,7 +61,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Do not enlarge project cards unless Danica explicitly requests it.
 - When changing a project, update its image, headline, link, and metadata together.
 - Keep Moldable's underlined `moldable.kitchen` and `build vlog` links beside its description.
-- Keep the homepage project order: NVIDIA, Blueberry, Moldable, Lucid, Bean, Luxo, Toko, Yarn.
+- Keep the homepage project order: NVIDIA, Blueberry, Moldable, Lucid, Bean, Luxo, Toko and Nudge, Yarn.
 - Keep the canonical URL and Open Graph/Twitter metadata pointed at `danicahartawan.work`; never reuse cloned-site titles, descriptions, icons, or preview images.
 - Keep the document, Open Graph, and Twitter title exactly `Danica's desk`.
 - Keep API secrets out of client-side code. The scheduling widget uses fixed calendar-derived slots and a mailto handoff; update its slot data when Danica provides a newer calendar.
