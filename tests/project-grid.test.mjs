@@ -99,7 +99,7 @@ assert.ok(
 );
 
 assert.match(css, /\.portfolio-project-grid/, 'projects have their own bounded grid');
-assert.match(css, /\.portfolio-project-grid\s*\{[\s\S]*width:\s*min\(100%,\s*74rem\)/, 'the desktop project grid stays compact');
+assert.match(css, /\.portfolio-project-grid\s*\{[\s\S]*width:\s*100%/, 'the desktop project grid spans its available width');
 assert.match(css, /\.portfolio-project \.home-index-media\s*\{[\s\S]*aspect-ratio:\s*var\(--media-aspect\)/, 'project cards use each source media aspect ratio');
 assert.match(css, /\.portfolio-experiment-grid/, 'experiments have their own full-width masonry grid');
 assert.match(css, /\.portfolio-experiment (?:img|video),?[\s\S]{0,320}height:\s*auto/, 'experiment media keeps its source aspect ratio');
@@ -121,5 +121,9 @@ assert.doesNotMatch(html, /sticker-board|sticker-section|sb-sheet/, 'the removed
 assert.ok(fs.existsSync(new URL('../assets/experiments/ferry-building-collage.jpg', import.meta.url)), 'Ferry Building experiment image exists');
 assert.ok(fs.existsSync(new URL('../assets/experiments/parkinsons-phone-case.jpg', import.meta.url)), 'Parkinson’s phone case experiment image exists');
 assert.ok(fs.existsSync(new URL('../assets/experiments/rebuilt-3d-printer.jpg', import.meta.url)), '3D printer experiment image exists');
+
+assert.ok(fs.existsSync(new URL('../assets/danica-ribbon-knot.png', import.meta.url)), 'shared ribbon mark exists');
+assert.match(html, /hero-string-tagline-svg/, 'hero includes the string-drawn tagline');
+assert.match(html, /js\/desk-decor\.js/, 'desk objects remain part of the homepage');
 
 console.log('project grid contract: ok');

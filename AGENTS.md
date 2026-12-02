@@ -14,7 +14,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 
 ## Current pages and navigation
 
-- `index.html` — homepage with intro, desk objects, project and experiment filters, a responsive two-column selected-work grid, and the in-page About section.
+- `index.html` — homepage with a grid-backed intro and edge-grouped desk objects, project and experiment filters, a responsive two-column selected-work grid, and the in-page About section.
 - `info.html` — legacy standalone copy of Danica's About content; primary navigation now jumps to `index.html#about`.
 - `AGENTS.md` — the internal project-maintenance guide.
 - `AGENTS.txt` — the public, plain-text, agent-readable version of Danica's portfolio.
@@ -25,13 +25,12 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 ## Design direction
 
 - Preserve the compact editorial character of the layout.
-- Keep the intro typography at its current scale; avoid oversized text and excessive whitespace.
+- Keep the full-height intro typography compact and centered over its faint square grid.
 - Use Newsreader for the complete homepage intro, including Danica's name and the medium-weight emphasized sentence. Keep “Danica Hartawan” in the About paragraph in the same font as the surrounding body copy.
-- Preserve the short typewriter introduction on the first hero line, including its Newsreader styling and reduced-motion fallback.
+- Preserve the short typewriter introduction on the first hero line and the blue string-drawn tagline, including both reduced-motion fallbacks.
 - Preserve the closing hero paragraph about observing how people work, building with intention and empathy, and vlogging the process.
-- Keep desk objects grouped along the outer edges so the intro remains readable.
-- Keep the pen in the lower-left desk cluster and the watch in the upper-left cluster, outside the intro copy.
-- Keep Nudge and the watch together in the upper-left desk cluster, and keep the folder toward the right edge without overlapping AirDrop.
+- Use `assets/danica-ribbon-knot.png` uncropped for the favicon, navigation logo, and centered hero mark.
+- Keep desk objects grouped around the hero edges without obscuring the centered introduction.
 - Keep inactive project/experiment cards out of the grid flow and interaction order.
 - When switching PROJECTS and EXPERIMENTS, fade and drift the outgoing cards away before revealing the incoming cards with a gentle stagger. Preserve the reduced-motion fallback.
 - Preserve the small blue indicator beneath PROJECTS/EXPERIMENTS; it slides to the active tab and bounces once, with a reduced-motion fallback.
@@ -43,9 +42,10 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 
 ## Important files
 
-- `css/project-rail.css` — portfolio-specific layout, Newsreader intro typography, desk-object placement, bounded two-column projects, full-width experiment masonry, captions, switching motion, and responsive behavior.
+- `css/project-rail.css` — portfolio-specific layout, grid-backed hero, Newsreader typography, string-writing motion, full-width two-column projects, experiment masonry, captions, switching motion, and responsive behavior.
 - `js/portfolio-layout.js` — tested responsive column counts, round-robin masonry distribution, and hero typewriter text splitting.
 - `js/project-rail.js` — navigation customization, Berkeley clock, project and experiment card data (including optional inline project links, source dimensions, and layout hooks), filters, and responsive column rendering.
+- `assets/danica-ribbon-knot.png` — shared transparent brand mark used by the favicon, navigation, and hero.
 - `js/desk-decor.js` — desk-object markup and reveal behavior.
 - `js/scheduler-widget.js` — expandable meeting widget and the three calendar-derived suggestion slots.
 - `assets/desk/` — desk-object images.

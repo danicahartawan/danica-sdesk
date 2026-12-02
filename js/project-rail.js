@@ -463,7 +463,7 @@
     },
     {
       name: 'NVIDIA',
-      description: 'At NVIDIA, I built a Jupyter notebook for the PR team.',
+      description: 'One of the projects I worked on at NVIDIA.',
       media: 'assets/projects/nvidia-dgx-jupyter-window.mp4',
       poster: 'assets/projects/nvidia-dgx-jupyter-window-poster.jpg',
       width: 1920,
