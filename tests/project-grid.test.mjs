@@ -46,7 +46,7 @@ assert.deepEqual(
   { prefix: 'Hey, I’m ', name: 'Danica', suffix: '.' },
   'typewriter derives its parts from the visible intro instead of stale hardcoded copy'
 );
-assert.match(html, /Hey, I&rsquo;m <span[^>]*>Danica<\/span>\.<br>I study cognition and mechanical engineering at UC Berkeley\./, 'the hero introduction includes Danica’s Berkeley studies directly after her name');
+assert.match(html, /Hey, I&rsquo;m <span[^>]*>Danica<\/span>\. Welcome to my desk!<br>I study cognition and mechanical engineering at UC Berkeley\./, 'the hero welcomes visitors before Danica’s Berkeley studies');
 assert.doesNotMatch(js, /lifelong learner as well&mdash;/, 'the homepage About copy removes “as well” and its em dash');
 assert.doesNotMatch(infoHtml, /lifelong learner as well&mdash;/, 'the legacy About copy removes “as well” and its em dash');
 assert.match(js, /Definitely a lifelong learner, always looking for something to humble me!/, 'the homepage About copy uses the revised sentence');
