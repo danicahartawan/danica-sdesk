@@ -365,7 +365,7 @@
       poster: 'assets/projects/bean-research-launcher-poster.jpg',
       width: 1280,
       height: 720,
-      scope: ['AI + CAD'],
+      scope: ["My Dad's Coin Laundry"],
       layout: 'landscape'
     },
     {

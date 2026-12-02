@@ -918,11 +918,11 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 .currently-list .project-card-description {
   max-width: 40rem;
   margin-top: 0.35rem;
-  font-family: "Albert Sans", Arial, sans-serif;
-  font-size: var(--project-description-size);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
   line-height: 1.35;
   letter-spacing: -0.01em;
-  color: color-mix(in srgb, var(--_theme---text--primary, #111) 58%, transparent);
+  color: color-mix(in srgb, var(--_theme---text--primary, #111) 76%, transparent);
   text-wrap: pretty;
 }
 

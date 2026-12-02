@@ -109,7 +109,8 @@ assert.match(css, /--project-meta-size:\s*0\.72rem/, 'project captions define on
 assert.match(css, /--project-description-size:\s*0\.78rem/, 'project captions define one shared description size');
 assert.match(css, /\.project-card-title\s*\{[\s\S]*font-family:\s*"Albert Sans"/, 'card titles use the same sans family as project captions');
 assert.match(css, /\.project-card-category\s*\{[\s\S]*font-family:\s*"Albert Sans"/, 'project metadata uses the same sans family as project captions');
-assert.match(css, /\.project-card-description\s*\{[\s\S]*font-family:\s*"Albert Sans"/, 'project descriptions use the same sans family as project captions');
+assert.match(css, /\.project-card-description\s*\{[\s\S]*font-family:\s*"Newsreader"/, 'project descriptions use the same serif family as the hero copy');
+assert.match(js, /scope:\s*\["My Dad's Coin Laundry"\]/, 'Bean keeps the family-business context label');
 assert.match(css, /\.is-hidden\s*\{[\s\S]*display:\s*none/, 'hidden category cards leave grid flow');
 
 assert.ok(fs.existsSync(new URL('../assets/projects/bean.mp4', import.meta.url)), 'Bean video exists');
