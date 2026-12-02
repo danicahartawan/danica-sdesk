@@ -312,7 +312,7 @@
   var projects = [
     {
       name: 'NVIDIA',
-      description: 'Building for journalists.',
+      description: 'Building local AI tools for the people who tell NVIDIA&rsquo;s stories.',
       media: 'assets/projects/nvidia-dgx-jupyter-window.mp4',
       poster: 'assets/projects/nvidia-dgx-jupyter-window-poster.jpg',
       width: 1920,
