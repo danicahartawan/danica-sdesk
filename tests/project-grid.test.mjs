@@ -57,6 +57,7 @@ assert.match(js, /assets\/projects\/cady-blueberry\.mp4/, 'Blueberry uses the ca
 assert.match(js, /assets\/projects\/bean-research-launcher\.mp4/, 'Bean uses a cache-safe research launcher URL');
 assert.match(js, /assets\/projects\/nvidia-dgx-jupyter-window\.mp4/, 'NVIDIA uses a cache-safe Jupyter demo URL');
 assert.match(js, /Bean turns a notes app for laundries into artifacts\./, 'Bean explains the laundry notes-to-artifacts workflow');
+assert.match(js, /https:\/\/danicahartawan\.github\.io\/bean\/new\//, 'Bean links to its demo site');
 assert.match(
   html,
   /I&rsquo;ve spent time at the desks of engineers, journalists, designers and researchers, building new tools for the way they work\./,

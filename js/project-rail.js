@@ -358,11 +358,14 @@
     {
       name: 'Bean',
       description: 'Bean turns a notes app for laundries into artifacts.',
+      links: [
+        { label: 'demo site', href: 'https://danicahartawan.github.io/bean/new/' }
+      ],
       media: 'assets/projects/bean-research-launcher.mp4',
       poster: 'assets/projects/bean-research-launcher-poster.jpg',
       width: 1280,
       height: 720,
-      scope: ["My Dad's Coin Laundry"],
+      scope: ['AI + CAD'],
       layout: 'landscape'
     },
     {
