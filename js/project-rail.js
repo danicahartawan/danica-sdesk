@@ -317,7 +317,7 @@
       poster: 'assets/projects/nvidia-dgx-jupyter-window-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['INDUSTRY EXPERIENCE + IMPACT'],
+      scope: ['PUBLIC RELATIONS'],
       layout: 'landscape'
     },
     {
@@ -327,7 +327,7 @@
       poster: 'assets/projects/cady-blueberry-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['FOUNDER MENTALITY + TECHNICAL AMBITION'],
+      scope: ['BEGINNER DESIGNERS + ENGINEERS'],
       className: 'is-cady',
       layout: 'landscape'
     },
@@ -342,7 +342,7 @@
       poster: 'assets/projects/moldable-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['ORIGINAL INTERACTION DESIGN'],
+      scope: ['MY GRANDMA'],
       layout: 'landscape'
     },
     {
