@@ -901,16 +901,16 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
 }
 
 .currently-list .project-card-category {
-  flex: 0 0 auto;
+  flex: 0 1 62%;
   font-family: "Albert Sans", Arial, sans-serif;
-  font-size: var(--project-meta-size);
+  font-size: var(--project-title-size);
   line-height: 1.25;
   font-weight: 500;
-  letter-spacing: 0.015em;
+  letter-spacing: -0.015em;
   color: #123fd1;
   text-align: right;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .currently-list .project-card-description {
