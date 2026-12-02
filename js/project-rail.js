@@ -380,7 +380,7 @@
     },
     {
       name: 'Toko',
-      description: 'I built Toko for 4+ startups to create visual technical documentation and triage customer support.',
+      description: 'I built Toko with 4+ early-stage startups to make technical knowledge easier to share and customer support easier to navigate.',
       image: 'assets/projects/toko.png',
       width: 2380,
       height: 2380,
