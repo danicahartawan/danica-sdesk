@@ -29,7 +29,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Use Newsreader for the complete homepage intro, including Danica's name and the medium-weight emphasized sentence. Keep “Danica Hartawan” in the About paragraph in the same font as the surrounding body copy.
 - Keep the first hero line static. The solid blue pixel-letter tagline reveals upward automatically on page load, without a hollow-outline phase or scroll trigger; preserve its reduced-motion fallback.
 - Keep the three hero text rows evenly spaced with explicit layout gaps rather than `<br>` spacer lines.
-- Preserve the closing hero paragraph about observing how people work, building with intention and empathy, and vlogging the process.
+- Preserve the hero copy about spending time at other people’s desks, studying cognition and mechanical engineering at Berkeley, and making videos.
 - Use `assets/danica-ribbon-knot.png` uncropped for the favicon and top-left navigation logo; do not repeat it in the centered hero copy.
 - Keep desk objects grouped around the hero edges without obscuring the centered introduction.
 - Keep inactive project/experiment cards out of the grid flow and interaction order.
@@ -51,7 +51,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - `js/scheduler-widget.js` — expandable meeting widget and the three calendar-derived suggestion slots.
 - `assets/desk/` — desk-object images.
 - `assets/danica-about-photo.png` — portrait used in the homepage About section and legacy About page.
-- `assets/projects/` — optimized project demos and poster frames for Cady, Bean, Lucid, Luxo, Toko, Moldable, Yarn, and NVIDIA. Cady uses the Blueberry CAD demo, Bean uses the research-launcher demo, and NVIDIA uses the Jupyter-window demo.
+- `assets/projects/` — optimized project demos and poster frames for Blueberry, Bean, Lucid, Luxo, Toko, Moldable, Yarn, and NVIDIA. Blueberry uses the CAD demo, Bean uses the research-launcher demo, and NVIDIA uses the Jupyter-window demo.
 - `assets/experiments/` — optimized personal experiment imagery plus the YouTube demo and poster.
 
 ## Editing guidelines
@@ -61,7 +61,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Do not enlarge project cards unless Danica explicitly requests it.
 - When changing a project, update its image, headline, link, and metadata together.
 - Keep Moldable's underlined `moldable.kitchen` and `build vlog` links beside its description.
-- Keep the homepage project order: Cady, Moldable, Lucid, Bean, Luxo, Toko, Yarn, NVIDIA.
+- Keep the homepage project order: NVIDIA, Blueberry, Moldable, Lucid, Bean, Luxo, Toko, Yarn.
 - Keep the canonical URL and Open Graph/Twitter metadata pointed at `danicahartawan.work`; never reuse cloned-site titles, descriptions, icons, or preview images.
 - Keep the document, Open Graph, and Twitter title exactly `Danica's desk`.
 - Keep API secrets out of client-side code. The scheduling widget uses fixed calendar-derived slots and a mailto handoff; update its slot data when Danica provides a newer calendar.

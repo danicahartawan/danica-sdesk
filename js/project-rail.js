@@ -259,6 +259,9 @@
   var rail = document.querySelector('.currently-list');
   if (!wrapper || !rail) return;
 
+  rail.hidden = false;
+  rail.removeAttribute('aria-hidden');
+
   rail.querySelectorAll('.home-index-item[data-category], .portfolio-grid-column, .portfolio-grid-set').forEach(function (item) {
     item.remove();
   });
@@ -308,13 +311,23 @@
 
   var projects = [
     {
-      name: 'Cady',
-      description: 'I&rsquo;m building Cady, a CAD tool that is actually useful for beginner designers and engineers.',
+      name: 'NVIDIA',
+      description: 'Building for journalists.',
+      media: 'assets/projects/nvidia-dgx-jupyter-window.mp4',
+      poster: 'assets/projects/nvidia-dgx-jupyter-window-poster.jpg',
+      width: 1920,
+      height: 1080,
+      scope: ['INDUSTRY EXPERIENCE + IMPACT'],
+      layout: 'landscape'
+    },
+    {
+      name: 'Blueberry',
+      description: 'I&rsquo;m building Blueberry, a CAD tool that is actually useful for beginner designers and engineers.',
       media: 'assets/projects/cady-blueberry.mp4',
       poster: 'assets/projects/cady-blueberry-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['BEGINNER DESIGNERS + ENGINEERS'],
+      scope: ['FOUNDER MENTALITY + TECHNICAL AMBITION'],
       className: 'is-cady',
       layout: 'landscape'
     },
@@ -329,7 +342,7 @@
       poster: 'assets/projects/moldable-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['MY GRANDMA'],
+      scope: ['ORIGINAL INTERACTION DESIGN'],
       layout: 'landscape'
     },
     {
@@ -379,16 +392,6 @@
       width: 1920,
       height: 1080,
       scope: ['JOURNALISTS'],
-      layout: 'landscape'
-    },
-    {
-      name: 'NVIDIA',
-      description: 'One of the projects I worked on at NVIDIA.',
-      media: 'assets/projects/nvidia-dgx-jupyter-window.mp4',
-      poster: 'assets/projects/nvidia-dgx-jupyter-window-poster.jpg',
-      width: 1920,
-      height: 1080,
-      scope: ['PUBLIC RELATIONS'],
       layout: 'landscape'
     }
   ];
@@ -523,7 +526,7 @@
                   '<div class="danica-recently-label">Recently</div>',
                   '<ul>',
                     '<li>Previously, a Technical Product Intern at NVIDIA working on AI for knowledge workers and the open model ecosystem.</li>',
-                    '<li>Building Cady, a tool I very much needed, aiming to bring back creative freedom to engineers and designers through CAD.</li>',
+                    '<li>Building Blueberry, a tool I very much needed, aiming to bring back creative freedom to engineers and designers through CAD.</li>',
                     '<li>Teaching my first class on Alzheimer&rsquo;s.</li>',
                     '<li>Doing lots of research at my BAIR lab on children&rsquo;s pedagogy and vLLM model training.</li>',
                     '<li>Analog journaling and reading non-fiction books, making video journals obsessively, caring for my 14 tortoises, and making a mean coffee.</li>',

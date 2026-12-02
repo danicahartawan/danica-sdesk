@@ -46,28 +46,29 @@ assert.deepEqual(
   { prefix: 'Hey, I’m ', name: 'Danica', suffix: '.' },
   'typewriter derives its parts from the visible intro instead of stale hardcoded copy'
 );
-assert.match(html, /Hey, I&rsquo;m <span[^>]*>Danica<\/span>\. Welcome to my desk!<br>I study cognition and mechanical engineering at UC Berkeley\./, 'the hero welcomes visitors before Danica’s Berkeley studies');
+assert.match(html, /Hey, I&rsquo;m <span[^>]*>Danica<\/span>\. Welcome to my desk!/, 'the hero welcomes visitors to Danica’s desk');
 assert.doesNotMatch(js, /lifelong learner as well&mdash;/, 'the homepage About copy removes “as well” and its em dash');
 assert.doesNotMatch(infoHtml, /lifelong learner as well&mdash;/, 'the legacy About copy removes “as well” and its em dash');
 assert.match(js, /Definitely a lifelong learner, always looking for something to humble me!/, 'the homepage About copy uses the revised sentence');
 assert.match(infoHtml, /Definitely a lifelong learner, always looking for something to humble me!/, 'the legacy About copy uses the revised sentence');
 
 assert.match(js, /name:\s*'Bean'/, 'Bean project is present');
-assert.match(js, /assets\/projects\/cady-blueberry\.mp4/, 'Cady uses a cache-safe CAD video URL');
+assert.match(js, /assets\/projects\/cady-blueberry\.mp4/, 'Blueberry uses the cache-safe CAD video URL');
 assert.match(js, /assets\/projects\/bean-research-launcher\.mp4/, 'Bean uses a cache-safe research launcher URL');
 assert.match(js, /assets\/projects\/nvidia-dgx-jupyter-window\.mp4/, 'NVIDIA uses a cache-safe Jupyter demo URL');
 assert.match(js, /Bean turns a notes app for laundries into artifacts\./, 'Bean explains the laundry notes-to-artifacts workflow');
 assert.match(
   html,
-  /I&rsquo;ve built tools with journalists, designers, and engineers by sitting down with them and seeing how they work\. Always prioritizing building with intention and empathy, and oh, I love vlogging it!/,
-  'the intro uses the final intention-and-empathy copy'
+  /I&rsquo;ve spent time at the desks of engineers, journalists, designers and researchers, building new tools for the way they work\./,
+  'the intro describes the desks where Danica has worked'
 );
+assert.match(html, /I like making things for people who make things\./, 'the animated tagline uses the revised making statement');
+assert.match(html, /I study cognition and mechanical engineering at UC Berkeley\. Oh, and I love making videos\./, 'the intro closes with Danica’s studies and videos');
 assert.doesNotMatch(html, /<br><br>Building with intention and empathy\./, 'the previous standalone closing line is removed');
 assert.ok(
-  js.indexOf("name: 'Cady'") < js.indexOf("name: 'Moldable'") &&
-  js.indexOf("name: 'Moldable'") < js.indexOf("name: 'Lucid'") &&
-  js.indexOf("name: 'Lucid'") < js.indexOf("name: 'Bean'"),
-  'featured projects begin Cady, Moldable, Lucid, then Bean'
+  js.indexOf("name: 'NVIDIA'") < js.indexOf("name: 'Blueberry'") &&
+  js.indexOf("name: 'Blueberry'") < js.indexOf("name: 'Moldable'"),
+  'featured projects begin NVIDIA, Blueberry, then Moldable'
 );
 assert.match(js, /caption: 'A Parkinson’s phone case for my grandpa\.'/u, 'experiment data stores the readable curly apostrophe');
 assert.doesNotMatch(js, /Parkinson&rsquo;s/, 'experiment data does not leak an HTML entity into the accessible chronology');
@@ -112,7 +113,7 @@ assert.match(css, /\.is-hidden\s*\{[\s\S]*display:\s*none/, 'hidden category car
 
 assert.ok(fs.existsSync(new URL('../assets/projects/bean.mp4', import.meta.url)), 'Bean video exists');
 assert.equal(fs.statSync(new URL('../assets/projects/lucid.mp4', import.meta.url)).size, 3716676, 'Lucid uses the latest Drive video');
-assert.equal(fs.statSync(new URL('../assets/projects/cady-blueberry.mp4', import.meta.url)).size, 3326262, 'cache-safe Cady video is the Blueberry CAD demo');
+assert.equal(fs.statSync(new URL('../assets/projects/cady-blueberry.mp4', import.meta.url)).size, 3326262, 'cache-safe Blueberry video is the CAD demo');
 assert.equal(fs.statSync(new URL('../assets/projects/bean-research-launcher.mp4', import.meta.url)).size, 337704, 'cache-safe Bean video is the research launcher demo');
 assert.equal(fs.statSync(new URL('../assets/projects/nvidia.mp4', import.meta.url)).size, 2397885, 'NVIDIA uses the Jupyter window demo');
 assert.equal(fs.statSync(new URL('../assets/projects/nvidia-dgx-jupyter-window.mp4', import.meta.url)).size, 2397885, 'cache-safe NVIDIA video is the Jupyter window demo');
@@ -123,6 +124,7 @@ assert.ok(fs.existsSync(new URL('../assets/experiments/rebuilt-3d-printer.jpg', 
 
 assert.ok(fs.existsSync(new URL('../assets/danica-ribbon-knot.png', import.meta.url)), 'shared ribbon mark exists');
 assert.match(html, /hero-string-tagline-svg/, 'hero includes the string-drawn tagline');
+assert.match(html, /class="currently-list" hidden aria-hidden="true"/, 'legacy template cards are absent from the initial accessibility tree');
 assert.match(css, /@keyframes hero-string-write\s*\{\s*to\s*\{\s*y:\s*0;\s*height:\s*100%/, 'the tagline reveals upward');
 assert.match(html, /js\/desk-decor\.js/, 'desk objects remain part of the homepage');
 

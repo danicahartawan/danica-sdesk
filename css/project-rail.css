@@ -329,7 +329,8 @@ html {
 }
 
 .hero-intro-lead,
-.hero-closing-line { display: block; }
+.hero-closing-line,
+.hero-study-line { display: block; }
 .hero-string-tagline { display: block; width: min(42rem, 92vw); }
 .hero-string-tagline-accessible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .hero-string-tagline-svg { display: block; width: 100%; height: 1.65em; overflow: visible; }
