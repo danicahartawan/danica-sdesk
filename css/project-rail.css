@@ -438,6 +438,7 @@ html {
   .hero-intro-wrapper > .max-width-large {
     position: relative;
     z-index: 2;
+    transform: translateY(1.25rem);
   }
 
   .desk-decor {
@@ -445,6 +446,7 @@ html {
     inset: 0;
     z-index: 1;
     pointer-events: none;
+    transform: translateY(1.25rem);
   }
 
   .desk-sketch-overlay {
@@ -587,7 +589,7 @@ html {
 .danica-recently-label {
   margin-bottom: 0.75rem;
   color: #8e8e8e;
-  text-transform: uppercase;
+  text-transform: none;
   font-size: 0.75rem;
   letter-spacing: 0.03em;
 }

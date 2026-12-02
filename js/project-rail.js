@@ -317,7 +317,7 @@
       poster: 'assets/projects/nvidia-dgx-jupyter-window-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['PUBLIC RELATIONS'],
+      scope: ['Public Relations'],
       layout: 'landscape'
     },
     {
@@ -327,7 +327,7 @@
       poster: 'assets/projects/cady-blueberry-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['BEGINNER DESIGNERS + ENGINEERS'],
+      scope: ['Beginner Designers + Engineers'],
       className: 'is-cady',
       layout: 'landscape'
     },
@@ -342,7 +342,7 @@
       poster: 'assets/projects/moldable-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['MY GRANDMA'],
+      scope: ['My Grandma'],
       layout: 'landscape'
     },
     {
@@ -352,7 +352,7 @@
       poster: 'assets/projects/lucid-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['NON-TECHNICAL RESEARCHERS'],
+      scope: ['Non-technical Researchers'],
       layout: 'landscape'
     },
     {
@@ -362,7 +362,7 @@
       poster: 'assets/projects/bean-research-launcher-poster.jpg',
       width: 1280,
       height: 720,
-      scope: ['AI + CAD'],
+      scope: ["My Dad's Coin Laundry"],
       layout: 'landscape'
     },
     {
@@ -372,7 +372,7 @@
       poster: 'assets/projects/luxo-poster.jpg',
       width: 800,
       height: 800,
-      scope: ['PERSONAL + CONSUMER AI'],
+      scope: ['Personal + Consumer AI'],
       layout: 'square'
     },
     {
@@ -381,7 +381,7 @@
       image: 'assets/projects/toko.png',
       width: 2380,
       height: 2380,
-      scope: ['STARTUPS'],
+      scope: ['Startups'],
       layout: 'square'
     },
     {
@@ -391,7 +391,7 @@
       poster: 'assets/projects/yarn-poster.jpg',
       width: 1920,
       height: 1080,
-      scope: ['JOURNALISTS'],
+      scope: ['Journalists'],
       layout: 'landscape'
     }
   ];
