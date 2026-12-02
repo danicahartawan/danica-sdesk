@@ -80,8 +80,7 @@ assert.match(js, /project-card-title/, 'project cards render a title row');
 assert.match(js, /project-card-category/, 'project cards render category metadata');
 assert.doesNotMatch(js, /--card-order/, 'removed card-order metadata is not left behind after responsive reflow changed');
 assert.doesNotMatch(js, /rail\.scrollLeft|project-rail-distance/, 'horizontal scroll translation is removed');
-assert.match(js, /hero-typewriter-accessible/, 'typewriter keeps a dedicated accessible copy');
-assert.doesNotMatch(js, /typewriter\.setAttribute\('aria-label'/, 'generic typewriter span does not rely on aria-label for its accessible name');
+assert.doesNotMatch(js, /hero-typewriter-accessible|typeNextCharacter/, 'the first hero line remains static without typewriter behavior');
 assert.match(js, /portfolio-experiment-accessible-list/, 'experiment chronology has a source-ordered accessible list');
 assert.doesNotMatch(js, /experiment-card-category|>EXPERIMENT</, 'experiment cards omit the repeated experiment label');
 assert.doesNotMatch(css, /\.experiment-card-category/, 'removed experiment labels leave no dead styling');
@@ -124,6 +123,7 @@ assert.ok(fs.existsSync(new URL('../assets/experiments/rebuilt-3d-printer.jpg', 
 
 assert.ok(fs.existsSync(new URL('../assets/danica-ribbon-knot.png', import.meta.url)), 'shared ribbon mark exists');
 assert.match(html, /hero-string-tagline-svg/, 'hero includes the string-drawn tagline');
+assert.match(css, /@keyframes hero-string-write\s*\{\s*to\s*\{\s*y:\s*0;\s*height:\s*100%/, 'the tagline reveals upward');
 assert.match(html, /js\/desk-decor\.js/, 'desk objects remain part of the homepage');
 
 console.log('project grid contract: ok');

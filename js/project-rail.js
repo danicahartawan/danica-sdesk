@@ -6,7 +6,7 @@
   var favicon = document.createElement('link');
   favicon.rel = 'icon';
   favicon.type = 'image/png';
-  favicon.href = 'assets/danica-logo.png';
+  favicon.href = 'assets/danica-ribbon-knot.png';
   document.head.appendChild(favicon);
 
   var footerLinks = document.querySelector('.footer-links');
@@ -28,86 +28,6 @@
       closingLine.className = 'hero-closing-line';
       closingLine.textContent = closingText.textContent;
       closingText.replaceWith(closingLine);
-    }
-  }
-
-  if (heroHeading && !heroHeading.querySelector('.hero-typewriter')) {
-    var firstBreak = Array.from(heroHeading.childNodes).find(function (node) {
-      return node.nodeName === 'BR';
-    });
-
-    if (firstBreak) {
-      var firstLineNodes = [];
-      var firstLineCursor = heroHeading.firstChild;
-      while (firstLineCursor && firstLineCursor !== firstBreak) {
-        firstLineNodes.push(firstLineCursor);
-        firstLineCursor = firstLineCursor.nextSibling;
-      }
-      var message = firstLineNodes.map(function (node) { return node.textContent; }).join('').trim();
-      var nameElement = firstLineNodes.find(function (node) {
-        return node.nodeType === Node.ELEMENT_NODE && node.matches('.homepage-header-text');
-      });
-      var name = nameElement ? nameElement.textContent.trim() : '';
-      var messageParts = window.PortfolioLayout.splitTypewriterMessage(message, name);
-      var firstLineStart = heroHeading.firstChild;
-      var typewriter = document.createElement('span');
-      typewriter.className = 'hero-typewriter';
-      heroHeading.insertBefore(typewriter, firstLineStart);
-
-      while (typewriter.nextSibling && typewriter.nextSibling !== firstBreak) {
-        typewriter.appendChild(typewriter.nextSibling);
-      }
-
-      var ghost = document.createElement('span');
-      ghost.className = 'hero-typewriter-ghost';
-      ghost.setAttribute('aria-hidden', 'true');
-      while (typewriter.firstChild) ghost.appendChild(typewriter.firstChild);
-
-      var accessibleCopy = document.createElement('span');
-      accessibleCopy.className = 'hero-typewriter-accessible';
-      accessibleCopy.textContent = message;
-
-      var typed = document.createElement('span');
-      typed.className = 'hero-typewriter-copy';
-      typed.setAttribute('aria-hidden', 'true');
-      typed.innerHTML = '<span class="hero-typewriter-prefix"></span><span class="homepage-header-text hero-typewriter-name"></span><span class="hero-typewriter-suffix"></span><span class="hero-typewriter-caret"></span>';
-      typewriter.appendChild(accessibleCopy);
-      typewriter.appendChild(ghost);
-      typewriter.appendChild(typed);
-
-      var prefix = messageParts.prefix;
-      var suffix = messageParts.suffix;
-      var prefixNode = typed.querySelector('.hero-typewriter-prefix');
-      var nameNode = typed.querySelector('.hero-typewriter-name');
-      var suffixNode = typed.querySelector('.hero-typewriter-suffix');
-
-      function renderTypewriter(count) {
-        prefixNode.textContent = message.slice(0, Math.min(count, prefix.length));
-        nameNode.textContent = count > prefix.length
-          ? message.slice(prefix.length, Math.min(count, prefix.length + name.length))
-          : '';
-        suffixNode.textContent = count > prefix.length + name.length
-          ? message.slice(prefix.length + name.length, count)
-          : '';
-      }
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        renderTypewriter(message.length);
-        typewriter.classList.add('is-complete');
-      } else {
-        var character = 0;
-        window.setTimeout(function typeNextCharacter() {
-          character += 1;
-          renderTypewriter(character);
-          if (character < message.length) {
-            window.setTimeout(typeNextCharacter, 48);
-          } else {
-            window.setTimeout(function () {
-              typewriter.classList.add('is-complete');
-            }, 700);
-          }
-        }, 450);
-      }
     }
   }
 
