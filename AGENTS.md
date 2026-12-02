@@ -28,6 +28,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Keep the full-height intro typography compact and centered over its faint square grid.
 - Use Newsreader for the complete homepage intro, including Danica's name and the medium-weight emphasized sentence. Keep “Danica Hartawan” in the About paragraph in the same font as the surrounding body copy.
 - Keep the first hero line static. Preserve the blue pixel-letter tagline that reveals upward, including its reduced-motion fallback.
+- Keep the three hero text rows evenly spaced with explicit layout gaps rather than `<br>` spacer lines.
 - Preserve the closing hero paragraph about observing how people work, building with intention and empathy, and vlogging the process.
 - Use `assets/danica-ribbon-knot.png` uncropped for the favicon and top-left navigation logo; do not repeat it in the centered hero copy.
 - Keep desk objects grouped around the hero edges without obscuring the centered introduction.
