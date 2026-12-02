@@ -301,7 +301,7 @@ html {
 }
 
 .hero-intro-wrapper {
-  min-height: 65svh;
+  min-height: 61svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -905,9 +905,9 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   font-family: "Albert Sans", Arial, sans-serif;
   font-size: var(--project-meta-size);
   line-height: 1.25;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.015em;
-  color: color-mix(in srgb, var(--_theme---text--primary, #111) 43%, transparent);
+  color: #123fd1;
   text-align: right;
   text-transform: uppercase;
   white-space: nowrap;
