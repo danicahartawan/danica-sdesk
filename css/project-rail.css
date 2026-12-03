@@ -795,8 +795,12 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   object-fit: cover;
 }
 
+.currently-list .home-index-item[data-category="work"].is-cady video,
+.currently-list .home-index-item[data-category="work"].is-cady img {
+  filter: brightness(0.92) contrast(1.06);
+}
+
 .currently-list .home-index-item[data-category="work"].is-cady video {
-  filter: blur(1.25px);
   transform: scale(1.012);
 }
 

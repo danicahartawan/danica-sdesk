@@ -112,6 +112,9 @@ assert.match(css, /\.project-card-title\s*\{[\s\S]*font-family:\s*"Albert Sans"/
 assert.match(css, /\.project-card-category\s*\{[\s\S]*font-family:\s*"Albert Sans"/, 'project metadata uses the same sans family as project captions');
 assert.match(css, /\.project-card-description\s*\{[\s\S]*font-family:\s*"Newsreader"/, 'project descriptions use the same serif family as the hero copy');
 assert.match(js, /scope:\s*\["My Dad's Coin Laundry"\]/, 'Bean keeps the family-business context label');
+assert.match(js, /name:\s*'Lucid'[\s\S]*scope:\s*\['Non-technical Researchers'\]/, 'Lucid keeps its non-technical researcher audience label');
+assert.match(js, /production internally at Lucid Motors\./, 'Lucid description names Lucid Motors');
+assert.match(css, /\.is-cady (?:video|img),[\s\S]{0,160}filter:\s*brightness\(0\.92\) contrast\(1\.06\)/, 'Blueberry media is gently toned down without washing out the demo');
 assert.match(css, /\.is-hidden\s*\{[\s\S]*display:\s*none/, 'hidden category cards leave grid flow');
 
 assert.ok(fs.existsSync(new URL('../assets/projects/bean.mp4', import.meta.url)), 'Bean video exists');

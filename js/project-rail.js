@@ -347,7 +347,7 @@
     },
     {
       name: 'Lucid',
-      description: 'I spent three weeks building a research agent for people who don&rsquo;t write code, in production internally at Lucid.',
+      description: 'I spent three weeks building a research agent for people who don&rsquo;t write code, in production internally at Lucid Motors.',
       media: 'assets/projects/lucid.mp4',
       poster: 'assets/projects/lucid-poster.jpg',
       width: 1920,
