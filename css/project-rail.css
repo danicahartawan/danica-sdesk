@@ -704,6 +704,12 @@ html {
   column-gap: clamp(0.75rem, 1.25vw, 1rem);
 }
 
+.portfolio-build-grid {
+  width: 100%;
+  margin-inline: auto;
+  column-gap: clamp(0.75rem, 1.25vw, 1rem);
+}
+
 .portfolio-experiment-grid {
   column-gap: clamp(0.75rem, 1.15vw, 1.1rem);
 }
@@ -714,7 +720,8 @@ html {
   min-width: 0;
 }
 
-.portfolio-project-grid .portfolio-grid-column {
+.portfolio-project-grid .portfolio-grid-column,
+.portfolio-build-grid .portfolio-grid-column {
   gap: clamp(1.6rem, 3vw, 2.6rem);
 }
 
@@ -782,15 +789,35 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   aspect-ratio: var(--media-aspect);
 }
 
+.currently-list .portfolio-build-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.currently-list .portfolio-build-link:focus-visible {
+  outline: 2px solid #2f5cff;
+  outline-offset: 4px;
+}
+
+.currently-list .portfolio-build .home-index-media,
+.currently-list .portfolio-build .work-video,
+.currently-list .portfolio-build img {
+  height: auto !important;
+}
+
 .currently-list .home-index-item[data-category="work"] .work-video,
 .currently-list .home-index-item[data-category="work"] .work-video > video,
-.currently-list .home-index-item[data-category="work"] .work-video > img {
+.currently-list .home-index-item[data-category="work"] .work-video > img,
+.currently-list .home-index-item[data-category="build"] .work-video,
+.currently-list .home-index-item[data-category="build"] .work-video > img {
   width: 100%;
   height: 100%;
 }
 
 .currently-list .home-index-item[data-category="work"] .work-video > video,
-.currently-list .home-index-item[data-category="work"] .work-video > img {
+.currently-list .home-index-item[data-category="work"] .work-video > img,
+.currently-list .home-index-item[data-category="build"] .work-video > img {
   display: block;
   object-fit: cover;
 }
@@ -886,7 +913,8 @@ body:has(.currently-list-wrapper) .section-footer .footer-right {
   outline-offset: 2px;
 }
 
-.currently-list .home-index-item[data-category="work"] .work-index-caption {
+.currently-list .home-index-item[data-category="work"] .work-index-caption,
+.currently-list .home-index-item[data-category="build"] .work-index-caption {
   --project-title-size: 1rem;
   --project-meta-size: 0.72rem;
   --project-description-size: 0.78rem;

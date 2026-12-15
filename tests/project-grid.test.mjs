@@ -95,6 +95,14 @@ assert.ok(
   'the three new experiments lead the source chronology in the requested order'
 );
 assert.match(js, /aria-selected/, 'category tabs expose their selected state');
+assert.match(js, /HOW I BUILT THIS/, 'the portfolio exposes a How I Built This tab');
+assert.match(js, /portfolio-tab-builds/, 'the build-vlog tab participates in the accessible tablist');
+assert.match(js, /portfolio-build-panel/, 'build vlogs render in their own tabpanel');
+assert.match(js, /https:\/\/www\.youtube\.com\/watch\?v=CLfPRAAfsF8/, 'the Moldable build vlog uses the requested YouTube URL');
+assert.match(js, /assets\/projects\/moldable-build-vlog-thumbnail\.png/, 'the Moldable build vlog uses the supplied screenshot thumbnail');
+assert.ok(fs.existsSync(new URL('../assets/projects/moldable-build-vlog-thumbnail.png', import.meta.url)), 'the supplied build-vlog thumbnail exists');
+assert.match(js, /data-category', 'build'/, 'build-vlog cards have their own filter category');
+assert.match(js, /target="_blank" rel="noopener noreferrer"/, 'external build-vlog links open safely');
 assert.ok(
   html.indexOf('js/portfolio-layout.js') < html.indexOf('js/project-rail.js'),
   'layout helpers load before the renderer that consumes them'
@@ -105,6 +113,7 @@ assert.match(css, /\.portfolio-project-grid\s*\{[\s\S]*width:\s*100%/, 'the desk
 assert.match(css, /\.portfolio-project \.home-index-media\s*\{[\s\S]*aspect-ratio:\s*var\(--media-aspect\)/, 'project cards use each source media aspect ratio');
 assert.match(css, /\.portfolio-experiment-grid/, 'experiments have their own full-width masonry grid');
 assert.match(css, /\.portfolio-experiment (?:img|video),?[\s\S]{0,320}height:\s*auto/, 'experiment media keeps its source aspect ratio');
+assert.match(css, /\.portfolio-build \.work-video,[\s\S]{0,180}height:\s*auto\s*!important/, 'build-vlog thumbnails preserve the full supplied frame');
 assert.match(css, /--project-title-size:\s*1rem/, 'project captions define one shared title size');
 assert.match(css, /--project-meta-size:\s*0\.72rem/, 'project captions define one shared metadata size');
 assert.match(css, /--project-description-size:\s*0\.78rem/, 'project captions define one shared description size');

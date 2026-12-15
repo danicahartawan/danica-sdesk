@@ -14,7 +14,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 
 ## Current pages and navigation
 
-- `index.html` — homepage with a grid-backed intro and edge-grouped desk objects, project and experiment filters, a responsive two-column selected-work grid, and the in-page About section.
+- `index.html` — homepage with a grid-backed intro and edge-grouped desk objects, project, experiment, and How I Built This filters, responsive work grids, and the in-page About section.
 - `info.html` — legacy standalone copy of Danica's About content; primary navigation now jumps to `index.html#about`.
 - `AGENTS.md` — the internal project-maintenance guide.
 - `AGENTS.txt` — the public, plain-text, agent-readable version of Danica's portfolio.
@@ -32,13 +32,14 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Preserve the hero copy about spending time at other people’s desks, studying cognition and mechanical engineering at Berkeley, and making videos.
 - Use `assets/danica-ribbon-knot.png` uncropped for the favicon and top-left navigation logo; do not repeat it in the centered hero copy.
 - Keep desk objects grouped around the hero edges without obscuring the centered introduction.
-- Keep inactive project/experiment cards out of the grid flow and interaction order.
-- When switching PROJECTS and EXPERIMENTS, fade and drift the outgoing cards away before revealing the incoming cards with a gentle stagger. Preserve the reduced-motion fallback.
-- Preserve the small blue indicator beneath PROJECTS/EXPERIMENTS; it slides to the active tab and bounces once, with a reduced-motion fallback.
-- Keep PROJECTS/EXPERIMENTS exposed as an accessible tablist with arrow-key navigation and only the active panel available to assistive technology. The experiment masonry keeps a visually hidden source-ordered list so its chronology is not scrambled by the visual columns.
+- Keep inactive project, experiment, and build-vlog cards out of the grid flow and interaction order.
+- When switching PROJECTS, EXPERIMENTS, and HOW I BUILT THIS, fade and drift the outgoing cards away before revealing the incoming cards with a gentle stagger. Preserve the reduced-motion fallback.
+- Preserve the small blue indicator beneath the three work tabs; it slides to the active tab and bounces once, with a reduced-motion fallback.
+- Keep all three work filters exposed as an accessible tablist with arrow-key navigation and only the active panel available to assistive technology. The experiment masonry keeps a visually hidden source-ordered list so its chronology is not scrambled by the visual columns.
 - Project cards use their source media aspect ratios and compact reference-style captions: project name on the left, category metadata on the right, and the short description below.
 - Desktop and tablet layouts use two independent project columns; narrow screens flatten those columns into one source-ordered list.
 - Experiments use a full-width, source-ratio masonry layout: four independent columns on desktop, two on tablet, and one source-ordered column on mobile. Keep one compact descriptive caption beneath each image or video without repeating an “EXPERIMENT” label.
+- How I Built This uses the two-column work layout and local project poster imagery; each card opens its YouTube vlog in a new tab. Keep its vlog data grouped in `js/project-rail.js` so new entries can be added together.
 - The project section follows normal vertical page flow so the in-page About section arrives immediately after the selected work.
 
 ## Important files

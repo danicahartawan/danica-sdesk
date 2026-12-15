@@ -107,13 +107,17 @@
     experimentFilter.replaceWith(experimentFilter.cloneNode(true));
     projectFilter = filterNav.querySelector('[data-filter="work"]');
     experimentFilter = filterNav.querySelector('[data-filter="play"]');
+    var buildFilter = experimentFilter.cloneNode(true);
+    buildFilter.setAttribute('data-filter', 'build');
+    experimentFilter.insertAdjacentElement('afterend', buildFilter);
 
     Array.from(filterNav.children).forEach(function (link) {
-      if (link !== projectFilter && link !== experimentFilter) link.remove();
+      if (link !== projectFilter && link !== experimentFilter && link !== buildFilter) link.remove();
     });
 
     if (projectFilter) projectFilter.textContent = 'PROJECTS';
     if (experimentFilter) experimentFilter.textContent = 'EXPERIMENTS';
+    buildFilter.textContent = 'HOW I BUILT THIS';
 
     filterNav.setAttribute('role', 'tablist');
     filterNav.setAttribute('aria-label', 'Portfolio category');
@@ -123,6 +127,9 @@
     experimentFilter.id = 'portfolio-tab-experiments';
     experimentFilter.setAttribute('role', 'tab');
     experimentFilter.setAttribute('aria-controls', 'portfolio-experiment-panel');
+    buildFilter.id = 'portfolio-tab-builds';
+    buildFilter.setAttribute('role', 'tab');
+    buildFilter.setAttribute('aria-controls', 'portfolio-build-panel');
 
     var tabIndicator = document.createElement('span');
     tabIndicator.className = 'filter-tab-indicator';
@@ -133,7 +140,7 @@
     var categoryIsSwitching = false;
 
     function updateTabAccessibility(activeFilter) {
-      [projectFilter, experimentFilter].forEach(function (filter) {
+      [projectFilter, experimentFilter, buildFilter].forEach(function (filter) {
         var isActive = filter === activeFilter;
         filter.setAttribute('aria-selected', String(isActive));
         filter.setAttribute('tabindex', isActive ? '0' : '-1');
@@ -143,6 +150,7 @@
     function updatePanelAccessibility(category) {
       if (projectGrid) projectGrid.setAttribute('aria-hidden', String(category !== 'work'));
       if (experimentGrid) experimentGrid.setAttribute('aria-hidden', String(category !== 'play'));
+      if (buildGrid) buildGrid.setAttribute('aria-hidden', String(category !== 'build'));
     }
 
     updateTabAccessibility(projectFilter);
@@ -171,6 +179,7 @@
 
       projectFilter.classList.toggle('text-color-alternate', activeFilter !== projectFilter);
       experimentFilter.classList.toggle('text-color-alternate', activeFilter !== experimentFilter);
+      buildFilter.classList.toggle('text-color-alternate', activeFilter !== buildFilter);
       activeCategoryFilter = activeFilter;
       updateTabAccessibility(activeFilter);
       moveTabIndicator(activeFilter, true);
@@ -219,29 +228,33 @@
 
     document.addEventListener('click', function (event) {
       var filter = event.target.closest('[data-filter]');
-      if (filter !== projectFilter && filter !== experimentFilter) return;
+      if (filter !== projectFilter && filter !== experimentFilter && filter !== buildFilter) return;
       event.preventDefault();
-      showCategory(filter === projectFilter ? 'work' : 'play', filter);
+      showCategory(filter.getAttribute('data-filter'), filter);
     }, true);
 
     filterNav.addEventListener('keydown', function (event) {
-      if (event.target !== projectFilter && event.target !== experimentFilter) return;
+      var filters = [projectFilter, experimentFilter, buildFilter];
+      if (filters.indexOf(event.target) === -1) return;
       if (categoryIsSwitching) return;
 
       var nextFilter;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        nextFilter = event.target === projectFilter ? experimentFilter : projectFilter;
+      var currentIndex = filters.indexOf(event.target);
+      if (event.key === 'ArrowRight') {
+        nextFilter = filters[(currentIndex + 1) % filters.length];
+      } else if (event.key === 'ArrowLeft') {
+        nextFilter = filters[(currentIndex - 1 + filters.length) % filters.length];
       } else if (event.key === 'Home') {
         nextFilter = projectFilter;
       } else if (event.key === 'End') {
-        nextFilter = experimentFilter;
+        nextFilter = buildFilter;
       } else {
         return;
       }
 
       event.preventDefault();
       nextFilter.focus();
-      showCategory(nextFilter === projectFilter ? 'work' : 'play', nextFilter);
+      showCategory(nextFilter.getAttribute('data-filter'), nextFilter);
     });
 
     window.addEventListener('resize', function () {
@@ -282,6 +295,14 @@
   experimentGrid.setAttribute('aria-hidden', 'true');
   rail.appendChild(experimentGrid);
 
+  var buildGrid = document.createElement('div');
+  buildGrid.className = 'portfolio-grid-set portfolio-build-grid';
+  buildGrid.id = 'portfolio-build-panel';
+  buildGrid.setAttribute('role', 'tabpanel');
+  buildGrid.setAttribute('aria-labelledby', 'portfolio-tab-builds');
+  buildGrid.setAttribute('aria-hidden', 'true');
+  rail.appendChild(buildGrid);
+
   function renderPortfolioGrid(grid, cards, category) {
     var columnCount = window.PortfolioLayout.getColumnCount(category, window.innerWidth);
     if (grid.getAttribute('data-column-count') === String(columnCount)) return;
@@ -308,6 +329,7 @@
 
   var projectCards = [];
   var experimentCards = [];
+  var buildCards = [];
 
   var projects = [
     {
@@ -500,12 +522,46 @@
   });
   experimentGrid.appendChild(accessibleExperimentList);
 
+  var buildVlogs = [
+    {
+      title: 'How I built Moldable',
+      description: 'Preserving my grandma’s recipes and adapting them abroad.',
+      href: 'https://www.youtube.com/watch?v=CLfPRAAfsF8',
+      image: 'assets/projects/moldable-build-vlog-thumbnail.png',
+      width: 2030,
+      height: 1108
+    }
+  ];
+
+  buildVlogs.forEach(function (vlog) {
+    var card = document.createElement('article');
+    card.className = 'home-index-item portfolio-project portfolio-build is-hidden';
+    card.setAttribute('data-category', 'build');
+    card.innerHTML = [
+      '<a class="portfolio-build-link" href="', vlog.href, '" target="_blank" rel="noopener noreferrer" aria-label="', vlog.title, ' on YouTube">',
+        '<div class="home-index-media" style="--media-aspect: ', vlog.width, ' / ', vlog.height, '">',
+          '<div class="work-video"><img src="', vlog.image, '" loading="lazy" width="', vlog.width, '" height="', vlog.height, '" alt=""></div>',
+        '</div>',
+        '<div class="work-index-caption">',
+          '<div class="project-card-heading">',
+            '<h2 class="project-card-title">', vlog.title, '</h2>',
+            '<div class="project-card-category">BUILD VLOG ↗</div>',
+          '</div>',
+          '<div class="project-card-description">', vlog.description, '</div>',
+        '</div>',
+      '</a>'
+    ].join('');
+    buildCards.push(card);
+  });
+
   renderPortfolioGrid(projectGrid, projectCards, 'work');
   renderPortfolioGrid(experimentGrid, experimentCards, 'play');
+  renderPortfolioGrid(buildGrid, buildCards, 'build');
 
   window.addEventListener('resize', function () {
     renderPortfolioGrid(projectGrid, projectCards, 'work');
     renderPortfolioGrid(experimentGrid, experimentCards, 'play');
+    renderPortfolioGrid(buildGrid, buildCards, 'build');
   });
 
   if (!document.getElementById('about')) {
