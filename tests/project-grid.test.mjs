@@ -104,7 +104,7 @@ assert.match(js, /https:\/\/www\.youtube\.com\/watch\?v=CLfPRAAfsF8/, 'the Molda
 assert.match(js, /assets\/projects\/moldable-build-vlog-thumbnail\.png/, 'the Moldable build vlog uses the supplied screenshot thumbnail');
 assert.ok(fs.existsSync(new URL('../assets/projects/moldable-build-vlog-thumbnail.png', import.meta.url)), 'the supplied build-vlog thumbnail exists');
 assert.match(js, /How to build a personal search engine that learns your taste with just 385 trainable parameters\./, 'the Living Lists build story uses the approved title');
-assert.match(js, /href: 'living-lists\.html'/, 'the search card links to the Living Lists case study page');
+assert.match(js, /how-i-built-search\.html/, 'the search build-story card links to its internal page');
 assert.match(js, /label: 'BLOG'/, 'the search build-story card is labelled as a blog');
 assert.match(js, /data-category', 'build'/, 'build-vlog cards have their own filter category');
 assert.match(js, /target="_blank" rel="noopener noreferrer"/, 'external build-vlog links open safely');
