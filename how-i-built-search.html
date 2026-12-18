@@ -31,8 +31,8 @@
 
     <main>
       <section class="story-hero" aria-labelledby="story-title">
-        <figure class="living-lists-demo">
-          <video src="assets/build-stories/living-lists-demo.mp4" muted loop playsinline autoplay preload="metadata"></video>
+        <figure class="story-title-anim">
+          <video src="assets/build-stories/living-lists-title.mp4" muted loop playsinline autoplay preload="auto" aria-label="The words living lists falling into place"></video>
         </figure>
         <h1 id="story-title">How to build a personal search engine that learns your taste with just 385 trainable parameters.</h1>
         <p class="story-deck">December 2026 · An experiment in personalized search</p>
@@ -43,11 +43,13 @@
           <p>I love making lists so so much, but I'm terrible at keeping them updated. I have lists of companies I'm following, models I want to try, interesting personal websites, and things I want to build, berkeley food (i know you do too). Usually, I end up making new lists instead of updating the old ones.</p>
           <p>So I built myself a little notes app that writes itself. I've been thinking a lot about how we browse the internet. It should be this incredible place for research and discovering new things, but somehow my friends and I always end up with a million tabs open or mindlessly scrolling through feeds without actually retaining much.</p>
           <p>Living Lists is a little experiment in what a more curiosity-driven browsing experience could look like.</p>
+          <figure class="story-media"><video src="assets/build-stories/living-lists-lists.mp4" muted loop playsinline autoplay preload="metadata"></video></figure>
         </section>
 
         <section id="updating" data-story-section>
           <h2>Making lists that update themselves</h2>
           <p>I wanted to play with <a href="https://exa.ai/blog/monitors-v2" target="_blank" rel="noopener noreferrer">Exa's Monitors API</a>, which lets you run a search on a recurring schedule. Instead of searching for newly released AI models every morning, I can create a monitor that does it for me. Each monitor has a natural-language query, a schedule, and optional constraints on which websites to search which I thought was the coolest feature. My models list, for example, looks for newly released models with available weights, code, benchmarks, or working demos.</p>
+          <figure class="story-media"><video src="assets/build-stories/living-lists-timeline.mp4" muted loop playsinline autoplay preload="metadata"></video></figure>
           <p>Whenever Exa finds something new, it gets added to my timeline. I can zoom in to see what happened this week or zoom out to see how a space has evolved over several months. But after playing around with this for a bit, I realized that two people could be interested in the exact same topic and want completely different results so...</p>
         </section>
 
@@ -57,7 +59,9 @@
           <p>On top of that, I added a logistic regression model with 384 weights and one bias. That's it. 385 trainable parameters per list. MiniLM stays frozen, so I'm not fine-tuning the entire language model. I'm just training a small preference model on top of its existing representation of the content.</p>
           <p>The model produces a score between 0 and 1 that represents how likely an item is to match my preferences. That score determines how prominently an item appears within its timeline period.</p>
           <p>Whenever I star an item, manually add a URL, or write a note, it becomes a positive training example. Whenever I dismiss something, it becomes a negative example. Simply opening something is neutral, because being curious enough to click on something doesn't necessarily mean I like it. When a list only has positive examples, I use cosine similarity to find related content. Once it has both positive and negative examples, it switches to logistic regression. I also added a little field where I can explicitly teach a list what belongs in it. I can paste a GitHub repository, someone's personal website, or just write something like:</p>
+          <figure class="story-media"><video src="assets/build-stories/living-lists-model.mp4" muted loop playsinline autoplay preload="metadata"></video></figure>
           <blockquote>I'm interested in small speech models that can run in real time on consumer hardware.</blockquote>
+          <figure class="story-media"><video src="assets/build-stories/living-lists-train.mp4" muted loop playsinline autoplay preload="metadata"></video></figure>
           <p>If I paste a URL, Exa Contents retrieves the page text, which is then embedded and stored as a positive training example. Every list learns independently. What the app learns about my taste in furniture has absolutely nothing to do with what it learns about my taste in AI models. I think there's something quite fun about this. I'm just collecting things I like and accidentally training a model in the process.</p>
         </section>
 
@@ -67,6 +71,7 @@
           <p>Living Lists takes up to five public examples I've liked and uses them to construct an additional Exa search. The new results are then scored by my local model, and my interactions with those results help inform future searches. Over time, two people who started with the exact same list can end up discovering very different things without having to explicitly rewrite their search queries.</p>
           <p>The distinction between retrieval and ranking is important here. Exa is responsible for finding things on the internet, while the little model in my browser is responsible for learning what I find interesting. I wanted to keep as much of this personal learning process local as possible. The learned weights, negative examples, and private notes never leave the browser. Only selected public titles and URLs are used to guide additional searches.</p>
           <p>The whole thing is a static web application written in vanilla JavaScript. IndexedDB stores the embeddings, training examples, and learned parameters. The notebook itself remains portable as JSON and images, and I can reset a list's model without losing everything I've collected.</p>
+          <figure class="story-media"><video src="assets/build-stories/living-lists-overview.mp4" muted loop playsinline autoplay preload="metadata"></video></figure>
         </section>
 
         <section id="reflection" data-story-section>
