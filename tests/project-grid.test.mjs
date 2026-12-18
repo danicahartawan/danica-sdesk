@@ -10,7 +10,7 @@ const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const infoHtml = fs.readFileSync(new URL('../info.html', import.meta.url), 'utf8');
 const buildStoryHtml = fs.readFileSync(new URL('../how-i-built-search.html', import.meta.url), 'utf8');
 const buildStoryCss = fs.readFileSync(new URL('../css/build-story.css', import.meta.url), 'utf8');
-const restoredStoryHtml = fs.readFileSync(new URL('../living-lists-case-study.html', import.meta.url), 'utf8');
+const restoredStoryHtml = fs.readFileSync(new URL('../livinglist/index.html', import.meta.url), 'utf8');
 
 assert.deepEqual(
   distributeItems(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], 4),
@@ -105,7 +105,8 @@ assert.match(js, /https:\/\/www\.youtube\.com\/watch\?v=CLfPRAAfsF8/, 'the Molda
 assert.match(js, /assets\/projects\/moldable-build-vlog-thumbnail\.png/, 'the Moldable build vlog uses the supplied screenshot thumbnail');
 assert.ok(fs.existsSync(new URL('../assets/projects/moldable-build-vlog-thumbnail.png', import.meta.url)), 'the supplied build-vlog thumbnail exists');
 assert.match(js, /How to build a personal search engine that learns your taste with just 385 trainable parameters\./, 'the Living Lists build story uses the approved title');
-assert.match(js, /living-lists-case-study\.html/, 'the Living Lists card links to the recovered case study');
+assert.match(js, /href:\s*'livinglist'/, 'the Living Lists card links to the short public route');
+assert.match(restoredStoryHtml, /https:\/\/danicahartawan\.work\/livinglist/, 'the Living Lists case study uses the short canonical URL');
 assert.match(js, /label: 'BLOG'/, 'the search build-story card is labelled as a blog');
 assert.match(js, /data-category', 'build'/, 'build-vlog cards have their own filter category');
 assert.match(js, /target="_blank" rel="noopener noreferrer"/, 'external build-vlog links open safely');
