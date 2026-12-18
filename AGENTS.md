@@ -16,6 +16,8 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 
 - `index.html` — homepage with a grid-backed intro and edge-grouped desk objects, project, experiment, and How I Built This filters, responsive work grids, and the in-page About section.
 - `info.html` — legacy standalone copy of Danica's About content; primary navigation now jumps to `index.html#about`.
+- `how-i-built-search.html` — editorial build-story page for “How I built a way to search w/o tabs,” with a sticky scroll-aware section index and responsive static case-study layout.
+- `how-i-built-search.html` — Living Lists build story, “How to build a personal search engine that learns your taste with just 385 trainable parameters,” with a sticky scroll-aware section index and responsive static case-study layout.
 - `AGENTS.md` — the internal project-maintenance guide.
 - `AGENTS.txt` — the public, plain-text, agent-readable version of Danica's portfolio.
 - Primary navigation: Home, About, AGENTS.txt. About is an in-page anchor on the homepage.
@@ -39,7 +41,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - Project cards use their source media aspect ratios and compact reference-style captions: project name on the left, category metadata on the right, and the short description below.
 - Desktop and tablet layouts use two independent project columns; narrow screens flatten those columns into one source-ordered list.
 - Experiments use a full-width, source-ratio masonry layout: four independent columns on desktop, two on tablet, and one source-ordered column on mobile. Keep one compact descriptive caption beneath each image or video without repeating an “EXPERIMENT” label.
-- How I Built This uses the two-column work layout and local project poster imagery; each card opens its YouTube vlog in a new tab. Keep its vlog data grouped in `js/project-rail.js` so new entries can be added together.
+- How I Built This uses the two-column work layout. External vlog cards open YouTube in a new tab; case-study cards navigate to their internal story page. Keep all entry data grouped in `js/project-rail.js`.
 - The project section follows normal vertical page flow so the in-page About section arrives immediately after the selected work.
 
 ## Important files
@@ -47,6 +49,7 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - `css/project-rail.css` — portfolio-specific layout, grid-backed hero, Newsreader typography, string-writing motion, full-width two-column projects, experiment masonry, captions, switching motion, and responsive behavior.
 - `js/portfolio-layout.js` — tested responsive column counts, round-robin masonry distribution, and hero typewriter text splitting.
 - `js/project-rail.js` — navigation customization, Berkeley clock, project and experiment card data (including optional inline project links, source dimensions, and layout hooks), filters, and responsive column rendering.
+- `css/build-story.css` and `js/build-story.js` — editorial case-study styling and scroll-aware section navigation for the static How I Built This story page.
 - `assets/danica-ribbon-knot.png` — shared transparent brand mark used by the favicon, navigation, and hero.
 - `js/desk-decor.js` — desk-object markup and reveal behavior.
 - `js/scheduler-widget.js` — expandable meeting widget and the three calendar-derived suggestion slots.

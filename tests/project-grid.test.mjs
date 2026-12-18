@@ -8,6 +8,8 @@ const js = fs.readFileSync(new URL('../js/project-rail.js', import.meta.url), 'u
 const css = fs.readFileSync(new URL('../css/project-rail.css', import.meta.url), 'utf8');
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const infoHtml = fs.readFileSync(new URL('../info.html', import.meta.url), 'utf8');
+const buildStoryHtml = fs.readFileSync(new URL('../how-i-built-search.html', import.meta.url), 'utf8');
+const buildStoryCss = fs.readFileSync(new URL('../css/build-story.css', import.meta.url), 'utf8');
 
 assert.deepEqual(
   distributeItems(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], 4),
@@ -101,6 +103,8 @@ assert.match(js, /portfolio-build-panel/, 'build vlogs render in their own tabpa
 assert.match(js, /https:\/\/www\.youtube\.com\/watch\?v=CLfPRAAfsF8/, 'the Moldable build vlog uses the requested YouTube URL');
 assert.match(js, /assets\/projects\/moldable-build-vlog-thumbnail\.png/, 'the Moldable build vlog uses the supplied screenshot thumbnail');
 assert.ok(fs.existsSync(new URL('../assets/projects/moldable-build-vlog-thumbnail.png', import.meta.url)), 'the supplied build-vlog thumbnail exists');
+assert.match(js, /How to build a personal search engine that learns your taste with just 385 trainable parameters\./, 'the Living Lists build story uses the approved title');
+assert.match(js, /how-i-built-search\.html/, 'the search build-story card links to its internal page');
 assert.match(js, /data-category', 'build'/, 'build-vlog cards have their own filter category');
 assert.match(js, /target="_blank" rel="noopener noreferrer"/, 'external build-vlog links open safely');
 assert.ok(
@@ -142,5 +146,16 @@ assert.match(html, /hero-string-tagline-svg/, 'hero includes the string-drawn ta
 assert.match(html, /class="currently-list" hidden aria-hidden="true"/, 'legacy template cards are absent from the initial accessibility tree');
 assert.match(css, /@keyframes hero-string-write\s*\{\s*to\s*\{\s*y:\s*0;\s*height:\s*100%/, 'the tagline reveals upward');
 assert.match(html, /js\/desk-decor\.js/, 'desk objects remain part of the homepage');
+assert.match(buildStoryHtml, /<title>How to build a personal search engine that learns your taste with just 385 trainable parameters\. \| Danica's desk<\/title>/, 'the build story has the supplied title');
+assert.match(buildStoryHtml, /aria-label="Case study sections"/, 'the build story has accessible section navigation');
+assert.doesNotMatch(buildStoryHtml, /story-meta|<dt>Role<\/dt>|<dt>Timeline<\/dt>|<dt>Scope<\/dt>/, 'the Living Lists story omits the metadata block');
+assert.match(buildStoryHtml, /github\.com\/danicahartawan\/livinglists/, 'the Living Lists story links to its repository');
+assert.doesNotMatch(buildStoryHtml, /Rache?lLLM/i, 'the Living Lists story contains no RachelLLM control');
+assert.match(buildStoryHtml, /id="overview"[\s\S]*id="updating"[\s\S]*id="model"[\s\S]*id="discovery"[\s\S]*id="reflection"/, 'the build story preserves the supplied section order');
+assert.ok(buildStoryHtml.indexOf('I love making lists so so much') < buildStoryHtml.indexOf('Making lists that update themselves'), 'the supplied introduction appears before the technical explanation');
+assert.match(buildStoryHtml, /Exa's Monitors API/, 'the supplied Exa Monitors explanation is included');
+assert.match(buildStoryHtml, /384 weights and one bias/, 'the supplied 385-parameter explanation is included');
+assert.doesNotMatch(buildStoryHtml, /Rachel|Notion|rachelchen\.tech/, 'the adapted page does not retain source-site identity');
+assert.match(buildStoryCss, /position:\s*sticky/, 'the build story keeps the reference page’s sticky navigation behavior');
 
 console.log('project grid contract: ok');

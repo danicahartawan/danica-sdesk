@@ -530,6 +530,14 @@
       image: 'assets/projects/moldable-build-vlog-thumbnail.png',
       width: 2030,
       height: 1108
+    },
+    {
+      title: 'How to build a personal search engine that learns your taste with just 385 trainable parameters.',
+      description: 'Build a personal search engine using Exa and a tiny model that trains on your laptop.',
+      href: 'how-i-built-search.html',
+      video: 'assets/build-stories/living-lists-demo.mp4',
+      width: 1920,
+      height: 1080
     }
   ];
 
@@ -537,10 +545,16 @@
     var card = document.createElement('article');
     card.className = 'home-index-item portfolio-project portfolio-build is-hidden';
     card.setAttribute('data-category', 'build');
+    var media = vlog.video
+      ? '<div class="work-video"><video src="' + vlog.video + '" muted loop playsinline autoplay preload="metadata" width="' + vlog.width + '" height="' + vlog.height + '"></video></div>'
+      : vlog.image
+        ? '<div class="work-video"><img src="' + vlog.image + '" loading="lazy" width="' + vlog.width + '" height="' + vlog.height + '" alt=""></div>'
+        : '<div class="portfolio-build-search-art" role="img" aria-label="Search results appearing inside the current workspace"><span>search without leaving</span><i>⌕</i><b>current workspace</b></div>';
+    var externalAttributes = vlog.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener noreferrer"' : '';
     card.innerHTML = [
-      '<a class="portfolio-build-link" href="', vlog.href, '" target="_blank" rel="noopener noreferrer" aria-label="', vlog.title, ' on YouTube">',
+      '<a class="portfolio-build-link" href="', vlog.href, '"', externalAttributes, ' aria-label="', vlog.title, '">',
         '<div class="home-index-media" style="--media-aspect: ', vlog.width, ' / ', vlog.height, '">',
-          '<div class="work-video"><img src="', vlog.image, '" loading="lazy" width="', vlog.width, '" height="', vlog.height, '" alt=""></div>',
+          media,
         '</div>',
         '<div class="work-index-caption">',
           '<div class="project-card-heading">',
