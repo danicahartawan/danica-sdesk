@@ -534,7 +534,7 @@
     {
       title: 'How to build a personal search engine that learns your taste with just 385 trainable parameters.',
       description: 'Build a personal search engine using Exa and a tiny model that trains on your laptop.',
-      href: 'how-i-built-search.html',
+      href: 'living-lists.html',
       label: 'BLOG',
       video: 'assets/build-stories/living-lists-demo.mp4',
       width: 1920,
