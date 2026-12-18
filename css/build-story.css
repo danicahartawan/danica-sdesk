@@ -27,6 +27,10 @@ h1 { max-width:900px; margin:12px 0 16px; font-size:clamp(32px,3.6vw,50px); line
 .story-meta dd { margin:0; font-size:14px; }
 .living-lists-demo { margin:0 0 56px; overflow:hidden; border:1px solid var(--line); background:#fff; box-shadow:0 24px 70px rgba(22,22,22,.08); }
 .living-lists-demo video { display:block; width:100%; height:auto; }
+.story-title-anim { margin:0 0 8px; }
+.story-title-anim video { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
+.story-media { margin:28px 0; overflow:hidden; border:1px solid var(--line); background:#fff; }
+.story-media video { display:block; width:100%; height:auto; }
 .living-lists-story > section:first-child { border-top:0; padding-top:24px; }
 .living-lists-story a { text-underline-offset:4px; }
 .search-stage { position:relative; min-height:490px; overflow:hidden; border:1px solid var(--line); background:linear-gradient(rgba(36,87,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(36,87,255,.055) 1px,transparent 1px),#f4f1e8; background-size:48px 48px; }
