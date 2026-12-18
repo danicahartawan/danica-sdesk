@@ -17,7 +17,8 @@ Treat this as living documentation. Whenever the portfolio's structure, navigati
 - `index.html` — homepage with a grid-backed intro and edge-grouped desk objects, project, experiment, and How I Built This filters, responsive work grids, and the in-page About section.
 - `info.html` — legacy standalone copy of Danica's About content; primary navigation now jumps to `index.html#about`.
 - `how-i-built-search.html` — editorial build-story page for “How I built a way to search w/o tabs,” with a sticky scroll-aware section index and responsive static case-study layout.
-- `how-i-built-search.html` — Living Lists build story, “How to build a personal search engine that learns your taste with just 385 trainable parameters,” with a sticky scroll-aware section index and responsive static case-study layout.
+- `how-i-built-search.html` — compact editorial Living Lists article retained as an alternate reading view.
+- `living-lists-case-study.html` — recovered grid-based Living Lists case study used by the “HOW I BUILT THIS” card.
 - `AGENTS.md` — the internal project-maintenance guide.
 - `AGENTS.txt` — the public, plain-text, agent-readable version of Danica's portfolio.
 - Primary navigation: Home, About, AGENTS.txt. About is an in-page anchor on the homepage.

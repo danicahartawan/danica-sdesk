@@ -10,6 +10,7 @@ const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const infoHtml = fs.readFileSync(new URL('../info.html', import.meta.url), 'utf8');
 const buildStoryHtml = fs.readFileSync(new URL('../how-i-built-search.html', import.meta.url), 'utf8');
 const buildStoryCss = fs.readFileSync(new URL('../css/build-story.css', import.meta.url), 'utf8');
+const restoredStoryHtml = fs.readFileSync(new URL('../living-lists-case-study.html', import.meta.url), 'utf8');
 
 assert.deepEqual(
   distributeItems(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], 4),
@@ -104,7 +105,7 @@ assert.match(js, /https:\/\/www\.youtube\.com\/watch\?v=CLfPRAAfsF8/, 'the Molda
 assert.match(js, /assets\/projects\/moldable-build-vlog-thumbnail\.png/, 'the Moldable build vlog uses the supplied screenshot thumbnail');
 assert.ok(fs.existsSync(new URL('../assets/projects/moldable-build-vlog-thumbnail.png', import.meta.url)), 'the supplied build-vlog thumbnail exists');
 assert.match(js, /How to build a personal search engine that learns your taste with just 385 trainable parameters\./, 'the Living Lists build story uses the approved title');
-assert.match(js, /how-i-built-search\.html/, 'the search build-story card links to its internal page');
+assert.match(js, /living-lists-case-study\.html/, 'the Living Lists card links to the recovered case study');
 assert.match(js, /label: 'BLOG'/, 'the search build-story card is labelled as a blog');
 assert.match(js, /data-category', 'build'/, 'build-vlog cards have their own filter category');
 assert.match(js, /target="_blank" rel="noopener noreferrer"/, 'external build-vlog links open safely');
@@ -158,5 +159,8 @@ assert.match(buildStoryHtml, /Exa's Monitors API/, 'the supplied Exa Monitors ex
 assert.match(buildStoryHtml, /384 weights and one bias/, 'the supplied 385-parameter explanation is included');
 assert.doesNotMatch(buildStoryHtml, /Rachel|Notion|rachelchen\.tech/, 'the adapted page does not retain source-site identity');
 assert.match(buildStoryCss, /position:\s*sticky/, 'the build story keeps the reference page’s sticky navigation behavior');
+assert.match(restoredStoryHtml, /data-living-lists="true"/, 'the recovered Living Lists case study is published as a standalone page');
+assert.doesNotMatch(restoredStoryHtml, /Rache?lLLM|rachelchen\.tech|rachel-jiayi-chen/i, 'the recovered page contains no Rachel identity or chat control');
+assert.doesNotMatch(restoredStoryHtml, /project-meta-label/, 'the removed role, timeline, and scope block stays removed');
 
 console.log('project grid contract: ok');
