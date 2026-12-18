@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Living Lists | Danica Hartawan</title>
+  <meta name="description" content="Living Lists: a notes app that writes itself, with a tiny model per list that learns my taste.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #161616;
+      --ink-soft: color-mix(in srgb, #161616 76%, transparent);
+      --ink-faint: color-mix(in srgb, #161616 45%, transparent);
+      --line: color-mix(in srgb, #161616 9%, transparent);
+      --grid: color-mix(in srgb, #161616 4%, transparent);
+      --accent: #123fd1;
+      --paper: #ffffff;
+      --warm: #f2f0eb;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Albert Sans", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--serif); font-size: 19px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    a { color: inherit; }
+
+    /* Top bar, as on danicahartawan.work */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 22px 40px; background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+      font-family: var(--sans); font-size: 13px; text-transform: uppercase; letter-spacing: .01em;
+    }
+    .topbar .home { text-decoration: none; text-transform: none; font-size: 14px; }
+    .topbar nav { display: flex; gap: 22px; }
+    .topbar nav a { text-decoration: none; color: var(--ink-faint); }
+    .topbar nav a:hover, .topbar nav a.current { color: var(--ink); }
+    .topbar .where { justify-self: end; }
+
+    /* Hero on the grid */
+    .hero {
+      padding: 96px 40px 72px; text-align: center;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 72px 72px; border-bottom: 1px solid var(--line);
+    }
+    .crumb { font-family: var(--sans); font-size: 13px; color: var(--ink-faint); margin: 0 0 28px; }
+    .crumb a { text-decoration: none; }
+    .crumb a:hover { color: var(--ink); }
+    .hero h1 { font-weight: 400; font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.015em; }
+    .tagline { font-family: var(--mono); color: var(--accent); font-size: 17px; margin: 0 0 40px; }
+    .meta {
+      display: inline-grid; grid-template-columns: repeat(3, auto); gap: 8px 48px; text-align: left;
+      font-family: var(--sans); font-size: 14px; margin: 0;
+    }
+    .meta dt { color: var(--ink-faint); text-transform: uppercase; font-size: 12px; letter-spacing: .03em; }
+    .meta dd { margin: 0; grid-row: 2; }
+    .hero-media { max-width: 1040px; margin: 56px auto 0; border: 1px solid var(--line); background: var(--warm); }
+    .hero-media video { display: block; width: 100%; height: auto; }
+
+    /* Body: sticky contents + reading column */
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 680px); gap: 72px; justify-content: center; padding: 72px 40px 120px; }
+    .toc { position: sticky; top: 104px; align-self: start; font-family: var(--sans); font-size: 14px; }
+    .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .toc a { text-decoration: none; color: var(--ink-faint); display: block; padding-left: 14px; position: relative; }
+    .toc a:hover { color: var(--ink); }
+    .toc a.active { color: var(--accent); }
+    .toc a.active::before { content: ""; position: absolute; left: 0; top: .55em; width: 5px; height: 5px; background: var(--accent); }
+
+    article section { padding-top: 40px; margin-top: 40px; border-top: 1px solid var(--line); }
+    article section:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+    .label { font-family: var(--mono); font-size: 13px; color: var(--accent); margin: 0 0 10px; }
+    article h2 { font-weight: 400; font-size: 32px; line-height: 1.2; margin: 0 0 20px; letter-spacing: -.01em; }
+    article h3 { font-weight: 400; font-style: italic; font-size: 24px; margin: 36px 0 12px; }
+    article p { margin: 0 0 18px; color: var(--ink-soft); }
+    article p a { color: var(--ink); text-underline-offset: 4px; }
+    article p a:hover { color: var(--accent); }
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 28px 0; }
+    .cols > div { border-top: 1px solid var(--ink); padding-top: 12px; }
+    .cols p { font-size: 16px; line-height: 1.45; margin: 0; }
+    .cols .col-title { font-family: var(--sans); font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+    .media { margin: 32px 0; border: 1px solid var(--line); background: var(--warm); }
+    .media video { display: block; width: 100%; height: auto; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 40px; font-family: var(--sans); font-size: 13px; color: var(--ink-faint); display: flex; justify-content: space-between; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .topbar { grid-template-columns: 1fr auto; padding: 18px 20px; }
+      .topbar .where { display: none; }
+      .hero { padding: 64px 20px 48px; }
+      .meta { grid-template-columns: 1fr; }
+      .meta dd { grid-row: auto; margin-bottom: 8px; }
+      .layout { grid-template-columns: 1fr; padding: 48px 20px 80px; gap: 0; }
+      .toc { display: none; }
+      .cols { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="home" href="/">danica&rsquo;s desk</a>
+    <nav aria-label="Site">
+      <a href="/" class="current">Home</a>
+      <a href="/#about">About</a>
+    </nav>
+    <span class="where">Berkeley CA, <span id="clock"></span></span>
+  </header>
+
+  <div class="hero">
+    <p class="crumb"><a href="/">← Work</a> / Living Lists</p>
+    <h1>Living Lists</h1>
+    <p class="tagline">A search engine that learns my taste.</p>
+    <dl class="meta">
+      <dt>Role</dt><dd>Designer &amp; Engineer</dd>
+      <dt>Timeline</dt><dd>December 2026</dd>
+      <dt>Focus</dt><dd>Product Design, Machine Learning</dd>
+    </dl>
+    <div class="hero-media">
+      <video src="assets/build-stories/living-lists-demo.mp4" muted loop playsinline autoplay preload="metadata"></video>
+    </div>
+  </div>
+
+  <main class="layout">
+    <aside class="toc" aria-label="Contents">
+      <ol>
+          <li><a href="#overview" class="active">Overview</a></li>
+          <li><a href="#lists-that-update-themselves">Lists that update themselves</a></li>
+          <li><a href="#making-search-personal">Making search personal</a></li>
+          <li><a href="#385-parameters">385 parameters</a></li>
+          <li><a href="#interactions-as-training-data">Interactions as training data</a></li>
+          <li><a href="#teaching-a-list">Teaching a list</a></li>
+          <li><a href="#personalized-discovery">Personalized discovery</a></li>
+          <li><a href="#keeping-it-local">Keeping it local</a></li>
+          <li><a href="#whats-next">What’s next</a></li>
+      </ol>
+    </aside>
+    <article>
+
+        <section id="overview">
+          <p class="label">Overview</p>
+          <h2>Building a search engine that learns my taste</h2><p>I love making lists, but I’m terrible at keeping them updated. I have lists of companies I’m following, models I want to try, interesting personal websites, and things I want to build.</p><p>I wanted a way to keep discovering things without having to actively search for them. So I built Living Lists, a little notes app that writes itself.</p><div class="cols"><div><p class="col-title">Continuous discovery</p><p>Lists keep finding new things from the internet.</p></div><div><p class="col-title">Personal learning</p><p>Every list learns what I find interesting.</p></div><div><p class="col-title">Visible control</p><p>The feedback loop stays legible and reversible.</p></div></div>
+        </section>
+
+        <section id="lists-that-update-themselves">
+          <p class="label">Lists that update themselves</p>
+          <h2>Making lists that update themselves</h2><p>I started with Exa’s Monitors API, which runs a search on a recurring schedule. Instead of searching for new AI models every morning, I can create a monitor that does it for me.</p><p>Each monitor has a natural-language query, a schedule, and optional constraints on which websites to search. My models list looks for newly released models with available weights, code, benchmarks, or working demos.</p><p>When Exa finds something new, Living Lists adds it to a timeline. I can zoom in to see what happened this week or zoom out to see how a space has evolved over several months.</p>
+        </section>
+
+        <section id="making-search-personal">
+          <p class="label">Making search personal</p>
+          <h2>Two people can search for the same thing and want completely different results.</h2><p>I might care about small, locally runnable speech models while someone else follows reasoning models. I could keep rewriting the query, but I wanted each list to learn from how I actually use it.</p><h3>So I gave every list its own model.</h3><p>What the app learns about my taste in furniture stays completely separate from what it learns about my taste in AI models.</p>
+        </section>
+
+        <section id="385-parameters">
+          <p class="label">385 parameters</p>
+          <h2>Training 385 parameters in the browser</h2><p>I use all-MiniLM-L6-v2, a small embedding model that runs locally through Transformers.js. Every item becomes a 384-dimensional embedding.</p><div class="cols"><div><p class="col-title">Exa</p><p>Scheduled discovery from the live web</p></div><div><p class="col-title">MiniLM</p><p>A frozen 384-dimensional text encoder</p></div><div><p class="col-title">Local model</p><p>384 weights and one bias per list</p></div></div><p>On top of that embedding I added logistic regression with 384 weights and one bias: 385 trainable parameters per list. MiniLM remains frozen; only the classification layer is trained.</p><p>The model returns a preference score between 0 and 1, which determines how prominently an item appears within its timeline period. I chose logistic regression because it is lightweight, quick to retrain, and needs no training server.</p>
+        </section>
+
+        <section id="interactions-as-training-data">
+          <p class="label">Interactions as training data</p>
+          <h2>Training happens through actions I already take.</h2><div class="cols"><div><p class="col-title">Positive</p><p>Star an item, add a URL, or write a note.</p></div><div><p class="col-title">Negative</p><p>Dismiss an item that does not belong.</p></div><div><p class="col-title">Neutral</p><p>Opening an item does not imply that I like it.</p></div></div><p>Every time I provide feedback, the model retrains locally. With only positive examples, the app uses cosine similarity. Once it has positive and negative examples, it switches to logistic regression.</p>
+        </section>
+
+        <section id="teaching-a-list">
+          <p class="label">Teaching a list</p>
+          <h2>I can explicitly show a list what belongs.</h2><p>The “Train your list” field accepts a GitHub repository, a personal website, a URL with a note, or a sentence such as: “I’m interested in small speech models that can run in real time on consumer hardware.”</p><p>When I paste a URL with Exa connected, Exa Contents extracts the page text before it is embedded and stored as a positive training example.</p>
+        </section>
+
+        <section id="personalized-discovery">
+          <p class="label">Personalized discovery</p>
+          <h2>Using what the model learns to discover new things</h2><p>Ranking existing results was useful, but I also wanted to improve what the search engine finds in the first place. Living Lists takes up to five public examples I liked and uses them to construct an additional Exa search.</p><div class="cols"><div><p class="col-title">1</p><p>Exa discovers new content.</p></div><div><p class="col-title">2</p><p>The local model ranks it.</p></div><div><p class="col-title">3</p><p>My interactions improve the next search.</p></div></div><p>The learned weights, negative examples, and private notes never leave the browser. Only selected public titles and URLs can guide discovery.</p>
+        </section>
+
+        <section id="keeping-it-local">
+          <p class="label">Keeping it local</p>
+          <h2>No application server and no user database</h2><p>Living Lists is a static web application. IndexedDB stores embeddings, training examples, and learned parameters. The notebook itself remains portable JSON and images.</p><p>Each list’s model can be reset without losing the original collection. The main application is vanilla JavaScript and does not require a compilation step.</p><div class="cols"><div><p class="col-title">Exa</p><p>Monitors, Search, and Contents</p></div><div><p class="col-title">Transformers.js</p><p>Browser-based MiniLM embeddings</p></div><div><p class="col-title">IndexedDB</p><p>Local examples and parameters</p></div></div>
+        </section>
+
+        <section id="whats-next">
+          <p class="label">What’s next</p>
+          <h2>What if every collection could learn independently?</h2><p>Rather than having one recommendation algorithm decide what is interesting for everyone, I want to explore how small personal models can make ordinary software more useful.</p><p>Living Lists is my first experiment with personalized search, tiny models, and making the internet a little more fun to explore.</p><p><a href="https://github.com/danicahartawan/livinglists" target="_blank" rel="noreferrer">View the code on GitHub ↗</a>&nbsp;&nbsp;&nbsp;<a href="https://www.livinglists.space/" target="_blank" rel="noreferrer">Explore Living Lists ↗</a></p>
+        </section>
+    </article>
+  </main>
+
+  <footer>
+    <a href="/">← Back to work</a>
+    <span>Danica Hartawan</span>
+  </footer>
+
+  <script>
+    // Clock in the top bar, Pacific time like the portfolio.
+    const clock = document.getElementById('clock');
+    const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }).replace(' ', '').toLowerCase(); };
+    tick(); setInterval(tick, 30000);
+
+    // Highlight the section in view.
+    const links = [...document.querySelectorAll('.toc a')];
+    const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.remove('active'));
+        byId.get(e.target.id)?.classList.add('active');
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('article section').forEach((s) => io.observe(s));
+
+    // Only play videos while they are on screen.
+    const vio = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.2 });
+    document.querySelectorAll('video').forEach((v) => vio.observe(v));
+  </script>
+</body>
+</html>
