@@ -534,7 +534,8 @@
     {
       title: 'How to build a personal search engine that learns your taste with just 385 trainable parameters.',
       description: 'Build a personal search engine using Exa and a tiny model that trains on your laptop.',
-      href: 'living-lists.html',
+      href: 'how-i-built-search.html',
+      label: 'BLOG',
       video: 'assets/build-stories/living-lists-demo.mp4',
       width: 1920,
       height: 1080
@@ -559,7 +560,7 @@
         '<div class="work-index-caption">',
           '<div class="project-card-heading">',
             '<h2 class="project-card-title">', vlog.title, '</h2>',
-            '<div class="project-card-category">BUILD VLOG ↗</div>',
+            '<div class="project-card-category">', vlog.label || 'BUILD VLOG', ' ↗</div>',
           '</div>',
           '<div class="project-card-description">', vlog.description, '</div>',
         '</div>',
