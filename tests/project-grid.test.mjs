@@ -162,5 +162,9 @@ assert.match(buildStoryCss, /position:\s*sticky/, 'the build story keeps the ref
 assert.match(restoredStoryHtml, /data-living-lists="true"/, 'the recovered Living Lists case study is published as a standalone page');
 assert.doesNotMatch(restoredStoryHtml, /Rache?lLLM|rachelchen\.tech|rachel-jiayi-chen/i, 'the recovered page contains no Rachel identity or chat control');
 assert.doesNotMatch(restoredStoryHtml, /project-meta-label/, 'the removed role, timeline, and scope block stays removed');
+for (const clip of ['theme-transition', 'lists-and-timeline', 'model-settings', 'train-your-list', 'local-first']) {
+  assert.match(restoredStoryHtml, new RegExp(`assets/build-stories/living-lists-${clip}\\.mp4`), `${clip} uses its own video clip`);
+  assert.ok(fs.existsSync(new URL(`../assets/build-stories/living-lists-${clip}.mp4`, import.meta.url)), `${clip} clip exists`);
+}
 
 console.log('project grid contract: ok');
